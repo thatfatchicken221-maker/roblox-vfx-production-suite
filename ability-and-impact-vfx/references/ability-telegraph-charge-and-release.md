@@ -1,48 +1,48 @@
-# Ability telegraph, charge, and release
+# V4 Ability telegraph, charge and release choreography
 
-## Design the promise
+## Promise and identity
 
-An anticipation cue tells players that an action is preparing. It should communicate intent without delaying urgent interaction or suggesting an outcome that has not occurred.
+A telegraph communicates intent, danger, direction or preparation. It must fit the mechanic and game's visual language. Define the signal's shape and motion rather than relying on a generic ground ring or bright sphere.
 
-## Timing map
+A charge sequence should be recognisable as belonging to that ability even before the final release.
 
-| Phase | Visual job | Typical elements |
+## Phase map
+
+| Phase | Purpose | Design direction |
 |---|---|---|
-| Ready | Establish source | small stable icon-like shape or restrained glow |
-| Anticipation | Signal preparation | gathering arc, tightening ring, directional pulse |
-| Release | Make direction clear | travelling form, Beam, Trail, or motion streak |
-| Peak | Emphasise the event | brief high-contrast shape |
-| Decay | Restore readability | fade, shrink, drift, or dissolve |
+| Ready | Establish source/state | Restrained stable marker or shape |
+| Anticipation | Signal preparation | A form begins to align, gather or assemble |
+| Charge | Build expectation | Controlled scale, density, speed or value escalation |
+| Release | Communicate action | Clear launch, expansion or directional transition |
+| Travel | Show route | Hero core with readable support path |
+| Reveal/peak | Deliver signature moment | Distinct silhouette and concise focal beat |
+| Recovery | Restore gameplay clarity | Recoil, fragment, fade or return to idle |
 
-Do not use every phase automatically. A short cooldown-ready cue may need only a brief transition.
+Use only the phases the mechanic needs. Keep urgent attacks responsive; do not create a long cinematic wait without design intent.
 
-## Charge design
+## Charge escalation
 
-Escalate one or two dimensions over time: scale, density, speed, or value contrast. Increasing every dimension together creates an uncontrolled bloom.
+Escalate one or two dimensions at a time. For example, the core may become more complete while its surrounding motion accelerates. Increasing brightness, scale, particle count, rotation and camera shake simultaneously usually produces noise rather than tension.
 
-Make the final charge state clearly different from the idle state. Preserve responsiveness: cancellation or interruption must remove the anticipation layer promptly.
+## Premium reveal design
 
-## Release design
+A satisfying reveal has contrast between what is hidden and what becomes visible. Use a clear silhouette reveal, a deliberate change in material/direction or a short high-contrast peak. Stagger secondary detail after the hero appears so the player can read the new form.
 
-Make release a distinct transition:
-- stop or reduce the charge layer;
-- spawn the release visual at the correct anchor;
-- make the main travel direction readable;
-- tie the peak to the validated gameplay event;
-- begin decay and cleanup.
+## Release choreography
 
-## Cancellation cases
+At release:
+1. resolve or shut down charge emitters;
+2. transition the hero form to its new phase;
+3. establish a readable travel path if applicable;
+4. trigger the validated peak at the right moment;
+5. begin a controlled recovery and cleanup.
 
-Test:
-- action cancelled before release;
-- character replaced or removed;
-- repeated activation;
-- action interrupted by another state;
-- invalid or rejected action;
-- release event delayed by network conditions.
+Do not leave the charge running behind the released visual unless that is a designed layer.
 
-No charge layer should remain after cancellation. Do not show confirmed success for an action that the server rejected.
+## Cancellation and rejection
 
-## Readability
+Test cancel-before-release, mid-charge interruption, rejected action, target removal, character respawn, duplicate input and delayed network confirmation. Remove anticipation promptly. Never imply confirmed success when the action was rejected.
 
-Keep the cue out of critical screen regions and avoid a long full-screen telegraph. Players should understand the signal without confusing it with a permanent UI element.
+## Acceptance
+
+Players can identify the action, understand its direction and distinguish its peak from its idle/charge state without losing sight of gameplay.

@@ -1,44 +1,49 @@
-# Trail geometry, lifetime, and texture
+# V4 Trail geometry, ribbon craft, lifetime and texture
 
-## How a Trail records motion
+## Understand the recorded ribbon
 
-A Trail connects two Attachments and records their positions as they move through the world. New ribbon segments are created between current and previous attachment positions. The spacing between the attachments influences ribbon width, so attachment placement is part of the art direction.
+A Trail records the movement of two Attachments and joins their previous/current positions into ribbon segments. The Attachment separation defines the ribbon's cross-section. The recorded history is the visual; the Trail does not simulate a projectile.
 
-## Attachment placement
+## Build the ribbon silhouette
 
-- Name the edges clearly, such as Trail_Left and Trail_Right.
-- Keep attachment separation consistent with the intended ribbon width.
-- Parent attachments to the moving object or rig component that should define the motion history.
-- Avoid reparenting the attachments during an active Trail unless a visible break is intended.
-- Confirm the local axes and orientation on the real animated rig.
+Before texture, confirm:
+- left/right edge positions;
+- intended width and taper;
+- local axes and attachment ownership;
+- path through the actual movement animation;
+- whether the ribbon should stay camera-facing;
+- how long its history should remain visible.
 
-## Lifetime and appearance
+A narrow, shaped ribbon with clear contour often reads better than a broad flat smear.
 
-- Lifetime determines how long each segment remains.
-- Color and Transparency can vary across the segment's age.
-- WidthScale changes ribbon width through its lifetime.
-- Texture, TextureMode, and TextureLength define texture appearance and mapping.
-- FaceCamera changes the ribbon's presentation toward the camera; test both modes where the view angle varies.
+## Property roles
 
-A short lifetime creates a tight motion mark. A longer lifetime creates a longer history and can clutter the view. Choose based on movement speed and gameplay clarity.
+- **Lifetime:** how long each segment remains.
+- **WidthScale:** width through segment lifetime.
+- **Color / Transparency:** value and palette through the Trail.
+- **Texture / TextureMode / TextureLength:** pattern appearance and mapping.
+- **MaxLength:** limits the recorded ribbon length.
+- **MinLength:** suppresses segment creation until the distance threshold is met.
+- **FaceCamera:** changes how the ribbon is projected toward the view.
 
-## Start, stop, and clear
+Choose values through the intended movement speed and camera distance, not by copying a preset.
 
-- Set Enabled true to record new segments.
-- Set Enabled false to stop recording new segments.
-- Existing segments normally remain until their lifetime expires.
-- Call Clear() when all currently recorded segments must disappear immediately.
-- When reusing a rig, wait for the prior ribbon to finish or Clear it before a fresh activation.
+## Start, stop and reset
 
-## Quality and debugging
+- Enabled true records new segments.
+- Enabled false stops recording; existing segments normally age out.
+- Clear() removes all currently recorded segments immediately.
+- Reassigning attachments during recording can clear prior segments.
+- Clear stale geometry before reusing a rig if a clean start is required.
 
-- Gaps: check attachment separation and update continuity.
-- Flat ribbon: adjust attachment orientation and spacing.
-- Excessive smear: shorten Lifetime or constrain MaxLength.
-- Sudden streak: inspect teleport/respawn movement and whether the Trail should be cleared.
-- Wrong facing: compare FaceCamera on and off.
-- Persistent segments after effect: disable new recording and confirm lifetime/clear policy.
+## Premium motion review
+
+Review the ribbon at slow, medium and fast source speeds. Watch for a heavy smear, sudden width changes, pinched corners, attachment flips, texture crawl and gaps. Ensure the Trail tapers or resolves in a deliberate way instead of disappearing as an abrupt strip.
+
+## Lifecycle review
+
+Test owner deletion, character respawn, teleport, rapid reactivation, attachment replacement and cancellation. Stop recording and clear or allow decay according to the intended exit. No old path should remain attached to a new character.
 
 ## Acceptance
 
-The Trail follows the intended motion, stays legible from the real camera, stops cleanly, and does not leave ribbons attached to a removed or replaced character.
+The Trail has a defined width silhouette, follows the intended motion history, reads at actual camera scale, uses clean texture mapping and resets correctly.

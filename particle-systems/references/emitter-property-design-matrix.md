@@ -1,52 +1,67 @@
-# ParticleEmitter property design matrix
+# V4 ParticleEmitter property design and premium material matrix
 
-Use this matrix to choose properties by visual job. Values are effect-specific; there is no universal particle preset.
+Choose properties by visual purpose. No single preset creates premium VFX. Tune in a controlled order and review the complete emitter family.
 
-## Core design matrix
+## Property decision matrix
 
-| Visual question | Main properties | What to inspect |
+| Visual question | Properties | Premium review |
 |---|---|---|
-| Where is the source? | Parent, Attachment, Shape | Spawn point and volume |
-| Which direction? | EmissionDirection, SpreadAngle | Main travel cone |
-| Initial movement? | Speed | Birth velocity |
-| Ongoing movement? | Acceleration, Drag, WindAffectsDrag | Arc, drift, deceleration |
-| Source motion? | VelocityInheritance, LockedToPart | Attached vs detached particles |
-| How many? | Rate, Emit(count) | Continuous density vs burst |
-| How long? | Lifetime | Concurrent count and read |
-| How do they evolve? | Size, Transparency, Color, Squash | Start, peak, decay |
-| How do they orient? | Orientation, Rotation, RotSpeed | Camera/motion alignment |
-| How do they blend? | LightEmission, LightInfluence, Brightness | Bright/dark background |
-| How do they animate? | FlipbookLayout, Mode, Framerate, BlendFrames | Frame correctness |
+| Where does it originate? | Parent, Attachment, Shape | Accurate source and volume |
+| Which way does it move? | EmissionDirection, SpreadAngle | Coherent directional language |
+| Initial motion? | Speed | Intentional arc and scale |
+| Ongoing motion? | Acceleration, Drag, WindAffectsDrag | Material-appropriate movement |
+| Does it inherit source motion? | VelocityInheritance, LockedToPart | Attached vs detached behaviour |
+| How dense? | Rate, Emit(count) | Controlled hero/atmosphere balance |
+| How long? | Lifetime | Peak overlap and visual density |
+| How does it evolve? | Size, Transparency, Color, Squash | Authored birth, hold, resolve |
+| How does it orient? | Orientation, Rotation, RotSpeed | Readable silhouette at camera |
+| How does it blend? | LightEmission, LightInfluence, Brightness | Detail preserved across backgrounds |
+| How does it animate? | FlipbookLayout, Mode, Framerate, BlendFrames | Correct frame motion, no seams |
+
+## Build the particle's life
+
+Design a full lifetime curve rather than setting a single start size:
+- birth: clean reveal, no hard pop unless intentional;
+- growth/formation: shape becomes readable;
+- hold/travel: stable material identity;
+- resolve: fade, shrink, disperse or dissolve.
+
+Not every material needs all four stages. A sharp spark may be immediate and brief; drifting mist may hold quietly.
+
+## Material-specific choices
+
+- **Fine motes:** small scale, controlled variation, soft motion, low visual priority.
+- **Sharp sparks:** crisp texture, directional velocity, brief lifetime, limited spread.
+- **Energy fragments:** coherent orientation and path, concise peak, controlled breakup.
+- **Mist/dust:** low contrast, subtle drift, sparse density, no opaque screen wash.
+- **Crystal-like fragments:** angular texture/silhouette, deliberate rotation, readable facet impression.
+
+Use these as starting visual behaviours; validate on the actual texture and camera.
 
 ## Continuous, burst and hybrid
-- **Continuous:** Enabled true with a deliberate Rate. Disable when the state ends.
-- **Burst:** set Rate to zero in the template and call Emit(count) at the event.
-- **Hybrid:** one burst emitter plus a separately named low-rate tail. Stop the tail independently.
 
-## Property interactions
-- Rate changes future spawn frequency, not active particle properties.
-- Speed is chosen at emission; it does not retroactively change active particles.
-- Acceleration affects active particles as well as future ones.
-- Drag changes the motion of existing particles over time.
-- Lifetime defines each newly emitted particle's life.
-- LockedToPart changes how active particles follow the source.
-- TimeScale changes the speed of particle simulation; use intentionally and test.
-- LightEmission and Brightness are not substitutes for a real world light.
-- Large transparent particles can obscure the scene through overdraw even when instance count seems moderate.
+- Continuous: Enabled true with deliberate Rate; stop at state end.
+- Burst: Rate zero in the template and Emit(count) at the event.
+- Hybrid: distinct burst emitter plus a separately named loop/tail.
 
-## Concurrency estimate
+Separate emitters only when they have a different role or lifecycle. Do not duplicate emitters merely to get a thicker glow.
+
+## Density and rendering
+
 For a steady emitter:
 
 `N ≈ Rate × mean(Lifetime.Min, Lifetime.Max)`
 
-Use the midpoint only as a rough estimate. Actual counts vary with emission, random lifetimes, burst overlaps, visibility and engine behaviour. Estimate per-emitter, then sum all overlapping effects.
+This estimates active particles only. Include burst peaks, all simultaneously visible effects, large transparent quads and overlap. Many transparent layers can create heavy overdraw even when the particle count seems moderate.
 
 ## Tuning order
-1. Rate / Emit count.
-2. Lifetime.
-3. Size / Transparency.
-4. Speed / Spread / Acceleration / Drag.
-5. Texture and flipbook.
-6. Lighting and final polish.
 
-If performance drops, remove redundant layers and reduce transparency overlap before deleting the primary silhouette.
+1. Source and shape.
+2. Hero silhouette and orientation.
+3. Rate / Emit count and Lifetime.
+4. Size / Transparency / Color sequences.
+5. Speed / Spread / Acceleration / Drag.
+6. Texture and flipbook.
+7. Lighting blend and supporting layers.
+
+If the result is noisy, remove or quiet secondary layers before increasing the hero's brightness.

@@ -1,36 +1,40 @@
-# Travelling effect paths and contact presentation
+# V4 Projectile travel, visual path and contact presentation
 
-## Separate gameplay object from visual trace
+## Separate gameplay truth from the cosmetic path
 
-A travelling ability may have an authoritative game object or event path, while clients render a cosmetic core, Beam, Trail, or particles. The visual should follow validated movement data and must not determine the gameplay result.
+A server-owned projectile or gameplay event determines the actual outcome. Clients may render a smoother cosmetic core, Beam, Trail or supporting particles, but the visual path never decides hit success.
 
-## Choose the visual representation
+## Choose a hero representation
 
-- **Core object/mesh:** use when the travelling form must have a stable 3D silhouette.
-- **Beam:** use for a live connection between two endpoints.
-- **Trail:** use to preserve the recent path of moving attachments.
-- **Particles:** use for small supporting motes or a soft surrounding field.
+- **Core mesh/part:** stable 3D form whose silhouette must be visible during travel.
+- **Beam:** live connection between two endpoints.
+- **Trail:** recorded history behind moving attachments.
+- **Particles:** brief atmospheric/support elements around the hero path.
 
-Do not combine every primitive by default. Choose the simplest system that communicates travel.
+Select only what is necessary. The path should have one unmistakable focal element.
 
-## Path readability
+## Travel composition
 
-Give the path a clear start, direction, and destination. Keep the core distinguishable from its trail. Use one primary route and limited secondary accents. Avoid a large opaque ribbon that hides the target or level geometry.
+Give the path a clear source, direction and destination. Keep the hero separate from its trail, control width and opacity, and preserve open space around the target. A path can be dramatic without occupying the entire screen.
 
-## Contact sequence
+Use a coherent motion rhythm: launch, acceleration, sustained travel, arrival/reveal and resolution. Stagger supporting details so they reinforce the core rather than obscure it.
 
-At the validated contact event:
-- place the effect at the actual event position;
-- orient to the supplied surface normal if appropriate;
-- produce a brief focal shape;
-- stop the travel layer;
-- clean up or fade the prior trail;
-- do not leave the visual attached to an expired object.
+## Validated contact sequence
+
+When a real contact event is confirmed:
+- use the validated event position;
+- use the surface normal if supplied and relevant;
+- transition or stop the travel visual;
+- trigger the defined contact signature;
+- resolve the prior Trail/Beam/particles;
+- clean temporary anchors and connections.
+
+Do not leave a trace at an obsolete position.
 
 ## Multiplayer presentation
 
-The server validates game outcomes. Clients may interpolate or render the cosmetic path for smoothness, but should not infer hit success from visual overlap alone. Use compact identifiers and positions for effects, not per-particle replication.
+Replicate a compact effect key and required positional data, not individual particles or per-frame visual objects. If a prediction is shown, ensure the system can reconcile or cancel it when server truth differs.
 
-## QA cases
+## QA matrix
 
-Test missed travel, valid contact, cancelled travel, delayed event, target movement, object removal, teleport, and rapid repeat. A cosmetic effect should not remain at an obsolete location or continue after its owner is gone.
+Test hit, miss, obstruction, target movement, cancellation, latency, repeated launch, projectile deletion, teleport and respawn. Confirm the cosmetic sequence never contradicts actual gameplay.

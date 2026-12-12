@@ -1,44 +1,34 @@
-# Client/server VFX architecture and event contracts
+# V4 Client/server VFX architecture and cosmetic event contracts
 
-## Responsibility split
+## Core boundary
 
-**Server**
-- validates ability use and game state;
-- decides whether an event truly occurred;
-- computes/validates canonical event position and orientation;
-- decides which clients need the visual;
-- sends a small allowlisted effect key and required presentation data.
+**Server owns game truth:** validates ability input and game state, decides whether an event truly occurred, computes canonical position/orientation and chooses relevant clients.
 
-**Client**
-- validates the payload shape again;
-- maps effect key to a local template;
-- creates/animates the visual;
-- handles camera-local polish;
-- cleans the instance when the event lifetime ends.
+**Client owns presentation:** maps an approved effect key to a local template, creates the cosmetic effect, runs camera-aware polish and cleans it up.
 
-A client visual is never proof of a game outcome.
+A rendered visual never proves a gameplay result.
 
-## Remote selection
+## Remote choice
 
-- **RemoteEvent:** use when reliable, ordered delivery is required.
-- **UnreliableRemoteEvent:** use only for ephemeral cosmetic updates where dropping or reordering is acceptable.
-- Do not use either for a per-particle or per-frame firehose. Keep payloads small and fire only on meaningful events.
+- RemoteEvent: reliable and ordered; use for important effect triggers that should not be silently dropped.
+- UnreliableRemoteEvent: unordered and may drop updates; use only for disposable short-lived cosmetic data where loss/reordering is acceptable.
+- Neither should be used as a particle-by-particle or per-frame firehose.
 
-Creator Hub currently documents an approximate 500 client-to-server requests/second rate limit shared across RemoteEvents and UnreliableRemoteEvents of the same type per client. This is a throttle ceiling, not a target; production VFX should be dramatically sparser. UnreliableRemoteEvent payloads over 1,000 bytes are dropped. Keep cosmetic payloads tiny.
+Keep payloads small and send only on meaningful events. Consult current Creator Hub limits before designing rate or payload assumptions; never use a throttle ceiling as a design target.
 
 ## Payload contract
 
-A simple cosmetic event may contain:
-- effectKey: string from a fixed allowlist;
-- worldCFrame: server-computed CFrame;
-- optional bounded style variant;
-- optional owner/entity identifier when client attachment is needed.
+A simple event may include:
+- `effectKey`: string in a fixed allowlist;
+- `worldCFrame`: server-computed CFrame;
+- optional bounded variant;
+- optional owner/entity identifier for attachment binding.
 
-Do not accept arbitrary Instance paths, arbitrary asset IDs, claimed hit outcomes or unrestricted parameters.
+Never accept arbitrary code, arbitrary asset IDs, arbitrary instance paths, claimed hit outcomes or unrestricted parameter tables.
 
 ## Server-side example
 
-Call this only after existing server gameplay code confirms the event and computes the position. It does not validate or implement the game mechanic itself.
+This is called only after existing server gameplay code confirms the result and computes the position. It is not a complete ability system.
 
 ```lua
 local Players = game:GetService("Players")
@@ -47,8 +37,13 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local PlayVFX = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("PlayVFX")
 local MAX_VIEW_DISTANCE = 180
 
+local ALLOWED = {
+    ImpactSmall = true,
+    StatePulse = true,
+}
+
 local function broadcastConfirmedVFX(effectKey: string, eventCFrame: CFrame)
-    assert(effectKey == "ImpactSmall" or effectKey == "StatePulse", "Unknown VFX key")
+    assert(ALLOWED[effectKey], "Unknown VFX key")
 
     for _, player in Players:GetPlayers() do
         local character = player.Character
@@ -65,11 +60,17 @@ end
 return broadcastConfirmedVFX
 ```
 
-The allowlist and distance are example project policy, not a universal Roblox limit. For large games, use the experience's existing spatial relevance system rather than iterating all players for every event.
+The distance and allowlist are example project policy, not universal Roblox limits. Use the game's spatial relevance system for large player counts.
 
-## Client-side dispatcher example
+## Client dispatcher example
 
-Place this LocalScript in StarterPlayerScripts. Create a RemoteEvent at ReplicatedStorage/Remotes/PlayVFX and store approved burst-only Model templates under ReplicatedStorage/VFXTemplates. Each template should contain anchored, non-colliding visual parts and disabled ParticleEmitters with a numeric BurstCount attribute. Do not put live Trails or persistent Beams in these one-shot templates.
+This pattern handles burst-only templates. Persistent auras, Beams and Trails require separate lifecycle controllers.
+
+Assumptions:
+- a RemoteEvent exists at ReplicatedStorage/Remotes/PlayVFX;
+- approved Model templates exist at ReplicatedStorage/VFXTemplates;
+- templates contain anchored/non-colliding cosmetic parts;
+- ParticleEmitters are disabled and carry a numeric BurstCount attribute.
 
 ```lua
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -90,17 +91,17 @@ if not activeFolder then
     activeFolder.Parent = workspace
 end
 
-local function isFinite(value: number): boolean
-    return value == value and value > -100000 and value < 100000
+local function finite(n: number): boolean
+    return n == n and n > -100000 and n < 100000
 end
 
-local function isValidCFrame(value: any): boolean
+local function validCFrame(value: any): boolean
     if typeof(value) ~= "CFrame" then
         return false
     end
 
-    for _, component in ipairs({ value:GetComponents() }) do
-        if not isFinite(component) then
+    for _, component in ipairs({value:GetComponents()}) do
+        if not finite(component) then
             return false
         end
     end
@@ -124,12 +125,9 @@ local function playBurst(effectKey: string, worldCFrame: CFrame)
         if item:IsA("ParticleEmitter") then
             item.Enabled = false
             local count = item:GetAttribute("BurstCount")
-
             if typeof(count) == "number" and count > 0 then
-                local safeCount = math.clamp(math.floor(count), 1, 120)
-                item:Emit(safeCount)
+                item:Emit(math.clamp(math.floor(count), 1, 120))
             end
-
             maxLifetime = math.max(maxLifetime, item.Lifetime.Max)
         end
     end
@@ -141,7 +139,7 @@ PlayVFX.OnClientEvent:Connect(function(effectKey, worldCFrame)
     if typeof(effectKey) ~= "string" or #effectKey > 40 then
         return
     end
-    if not ALLOWED[effectKey] or not isValidCFrame(worldCFrame) then
+    if not ALLOWED[effectKey] or not validCFrame(worldCFrame) then
         return
     end
 
@@ -149,10 +147,19 @@ PlayVFX.OnClientEvent:Connect(function(effectKey, worldCFrame)
 end)
 ```
 
-This example is intentionally limited to one-shot ParticleEmitter burst templates. Persistent auras, Beams and Trails need their own stop/cancel lifecycle and should not be placed in a burst-only model. The count clamp is an example safety bound; tune it to each approved effect.
+The count clamp is a sample policy bound. Tune it per approved effect. Validate any added variant/owner fields before use. Never let the client payload choose an arbitrary template path.
 
-## Client-side validation
-Check key, type, finite position and expected template before cloning. A client may safely ignore malformed or unknown visual events. Never let a payload choose arbitrary code or assets.
+## Event-state reconciliation
 
-## Testing
-Use Studio multi-client tests and network simulation. Check missing listener, delayed event, dropped unreliable event, duplicate event, character replacement and template not found.
+For predicted local anticipation:
+1. start the local cosmetic phase;
+2. send the gameplay request through the game's established input path;
+3. wait for authoritative result;
+4. transition to confirmed release or cancel the prediction;
+5. remove temporary state and connections.
+
+Do not let cosmetic code decide the authoritative ability result.
+
+## Verification
+
+Use Studio multi-client testing and network simulation. Test duplicate, delayed, missing, unknown and malformed events; character replacement; missing templates; ownership change; and relevant-player filtering.

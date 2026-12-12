@@ -1,36 +1,49 @@
-# Auras, buffs and state transitions
+# V4 Auras, buffs and persistent state transitions
 
-## Treat an aura as a state visual
-An ongoing effect needs stable identity, not repeated bursts. Define the state that owns it, who can see it, the character/part Attachment, visible start/end transitions, loop behaviour, reduced-effects representation and cleanup when the state or character ends.
+## An aura is a state-owned visual
 
-## State identity
-Different buffs should differ by silhouette, rhythm, motion, value hierarchy or shape. Colour may reinforce state but must not carry the only information.
+A persistent aura communicates an ongoing condition. It needs a stable identity, a defined owner, a clear start/end transition and a lifecycle bound to the real game state. Do not create a new aura every frame or on every state refresh.
 
-## Character ownership
-Track the actual character instance and body attachment that owns each effect. On CharacterRemoving, death, respawn or owner change:
-1. disable continuous emitters;
-2. disable Beams;
-3. stop Trail recording and clear if necessary;
-4. cancel tweens;
-5. disconnect owner-specific connections;
-6. destroy or reset the effect root.
+## Visual identity
 
-Do not leave an aura attached to an obsolete rig.
+Different states should differ through a combination of:
+- silhouette or spatial arrangement;
+- motion rhythm and direction;
+- material/edge language;
+- value hierarchy;
+- hue as a supporting cue.
 
-## Performance
-Auras multiply across players. Design low-density loops, share textures, avoid unnecessary lights and test the expected number of simultaneous characters. A low tier must still communicate the state.
+Do not rely on colour alone. Keep the persistent layer quieter than a one-shot ability peak so it does not constantly dominate the scene.
 
-## State transition matrix
+## State transition map
 
-| Transition | Required VFX behaviour |
+| Transition | Expected behaviour |
 |---|---|
-| State added | create/enable once |
-| State refreshed | update duration or reset a timer without duplicating |
-| State stacked | reflect stack only when gameplay design requires it |
-| State cancelled | stop/clear promptly |
-| State expired | play brief exit, then cleanup |
-| Character removed | clean immediately |
-| Character replaced | bind to the new character only |
+| Added | Create/enable once and play a concise entry |
+| Refreshed | Update duration or reset timing without duplicating |
+| Stacked | Change appearance only if gameplay rules require it |
+| Cancelled | Stop continuous systems and resolve the exit |
+| Expired | Play brief exit, then remove |
+| Owner removed | Clean immediately |
+| Character respawned | Bind only to the new character |
+
+## Rig ownership and cleanup
+
+Track the exact character instance and attachment. On CharacterRemoving, death, respawn or ownership change:
+1. stop continuous emitters;
+2. disable active Beams;
+3. stop Trails and Clear when needed;
+4. cancel tweens and tasks;
+5. disconnect owner-specific connections;
+6. destroy the old effect root;
+7. attach a new instance only after the new owner exists.
+
+Never allow an aura on a previous character to remain after respawn.
+
+## Performance and visual comfort
+
+Auras multiply across every visible character. Design a low-noise loop, limit expensive transparent overlap and dynamic lights, and define the reduced tier. Check that persistent movement does not create distraction or hide character readability.
 
 ## Acceptance
-Visual state matches game state through add, refresh, stack, cancel, expire and respawn.
+
+Verify add, refresh, stack, cancel, expire, character removal, respawn and several simultaneous players. Confirm there is exactly one active effect per valid state owner.

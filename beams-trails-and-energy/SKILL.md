@@ -1,51 +1,70 @@
 ---
 name: beams-trails-and-energy
-description: Produce Roblox Beam and Trail systems with correct Attachment topology, mathematically understood curvature, keypoint-aware Segments, texture mapping, ribbon width/lifetime, rig ownership, and reliable cleanup.
+description: Create premium Roblox Beams, Trails, energy ribbons and motion paths with engineered attachment rigs, controlled 3D depth, elegant curve geometry, layered width/value, authored texture flow and mandatory AAA/NTE/SOL'S RNG-inspired visual acceptance.
 ---
 
-# Beams, Trails and Energy — V3.0
+# Beams, Trails and Energy — V4.0
 
 ## Mission
-Build controlled line-based effects: live links, arcs, streams, ribbons and motion history. Choose the primitive based on behaviour before designing appearance.
 
-## Select the correct system
-- **Beam:** a live textured surface connecting Attachment0 and Attachment1.
-- **Trail:** a ribbon recording two attachments' positions over time.
-- **ParticleEmitter:** detached supporting motes, sparks or soft material.
-- **Part/MeshPart:** a stable 3D form when a projected ribbon cannot deliver the required silhouette.
+Build intentional spatial lines, arcs, ribbons and energy paths with a premium visual finish. These systems should feel designed in three dimensions, not like default flat neon strips.
 
-A Beam is not a projectile simulation. A Trail is not a live connection. Move endpoints or source objects explicitly.
+**V4 quality target:** a clear hero path, deliberate taper and curvature, coherent layer/value hierarchy, refined texture flow, camera-aware depth and polished start/end transitions. Spectacle comes from form and choreography—not a pile of equally bright Beams.
+
+## Select the correct primitive
+
+- **Beam:** a live surface connecting two Attachments.
+- **Trail:** a ribbon recording the movement history of two Attachments.
+- **ParticleEmitter:** separate motes, sparks or atmosphere supporting the line.
+- **Part/MeshPart:** a stable 3D core, volumetric arc or designed geometry when a projected ribbon is insufficient.
+
+A Beam is not a travelling object. A Trail is not a live connection. Move endpoints or source objects intentionally.
+
+## Mandatory line/energy quality gate
+
+- Path has a distinct start, direction and destination.
+- Hero line/ribbon has a clear width and value hierarchy.
+- Curve is smooth and intentional from required camera views.
+- Secondary ribbons add depth/material, not confusing duplicates.
+- Texture flow supports travel and never distracts from the path.
+- Ends, tapers, intersections and branching are deliberately composed.
+- Beams/Trails preserve target, character and environment visibility.
+- Attachment ownership, teleport, respawn and cancellation are handled.
+- Full, Reduced and Minimal tiers are defined and load-tested.
+
+Reject thick featureless neon tubes, random zigzag clutter, uncontrolled parallel ribbons, texture stretching, abrupt attachment jumps and trails that remain on removed characters.
 
 ## Beam production workflow
-1. Create two correctly oriented Attachments.
-2. Assign Attachment0/Attachment1 and ensure all required objects are descendants of Workspace.
-3. Start with a solid colour and basic width.
-4. Tune CurveSize0/CurveSize1 using attachment orientation.
-5. Set Width0/Width1 and Segments.
-6. Ensure Segments is sufficient for every Color and Transparency sequence: at least one fewer segment than the number of keypoints in each sequence.
-7. Add texture and choose TextureMode/TextureLength intentionally.
-8. Tune TextureSpeed only if moving texture improves path direction.
-9. Test FaceCamera on/off from real camera angles.
-10. Disable and clean up the effect when its owner or event ends.
+
+1. Create correctly named/oriented Attachments with documented local offsets.
+2. Assign Attachment0 and Attachment1 and confirm Workspace ancestry.
+3. Establish path shape with solid colour and simple width.
+4. Tune CurveSize0/CurveSize1 using endpoint orientation.
+5. Define Width0/Width1 and taper profile.
+6. Select Segments sufficient for curvature and sequence keypoints.
+7. Design Color/Transparency along the beam length.
+8. Add texture with deliberate TextureMode/TextureLength/TextureSpeed.
+9. Test FaceCamera both ways from real camera views.
+10. Animate endpoints, curve or texture with a clear motion owner.
+11. Disable/destroy cleanly when the event ends.
 
 ## Trail production workflow
-1. Place two edge Attachments at a stable separation.
-2. Assign them to the Trail before enabling.
-3. Set width, Lifetime, MaxLength and MinLength for the required path.
-4. Add colour/transparency/texture after the untextured ribbon reads.
-5. Enable only while movement should be recorded.
-6. Disable to stop new segments; use Clear() only for immediate removal.
-7. Do not reassign attachments mid-recording unless the trail break is intentional; changing attachments removes existing segments.
 
-## Technical rules
-- Beam and both endpoints must be in Workspace descendants to render.
-- Beam curvature is a cubic Bézier form defined by endpoint positions, attachment orientation and CurveSize0/CurveSize1.
-- Trail records two attachment positions every frame while enabled.
-- Trail MaxLength limits recorded ribbon length; zero means no maximum length.
-- Trail MinLength suppresses new segments until movement meets the threshold.
-- FaceCamera changes the 2D projection behaviour of both systems; it is not universally better.
+1. Place two edge Attachments at the intended ribbon width.
+2. Assign Trail attachments before enabling.
+3. Tune Lifetime, WidthScale, MaxLength, MinLength and texture.
+4. Test moving source and camera motion before layering detail.
+5. Enable only during the motion that should be recorded.
+6. Disable to stop new segments; Clear() for immediate removal.
+7. Clear before reusing a rig if old segments should not survive.
+8. Handle teleport, respawn, ownership transfer and rapid retrigger.
 
-## Deliverable
-Provide hierarchy, attachment local positions/orientations, primitive selection, curve/width/segment/lifetime settings, texture mapping, motion ownership, cleanup contract and a camera QA matrix.
+## Premium composition
 
-Read all four references in this skill before implementing a production Beam/Trail family.
+Use one hero path, then add at most a few supporting elements only when needed: a quieter underlay, a narrow high-contrast core, a limited edge accent or a small atmospheric particle family. Create contrast through width, opacity, curve, texture and timing—not only colour.
+
+## Required output
+
+Provide the instance tree, Attachment names/local positions/orientations, curve/width/segment settings, texture mapping, motion ownership, camera test matrix, cancellation/cleanup, quality tiers and V4 acceptance scorecard.
+
+Read all four references before implementing a production energy system.

@@ -1,50 +1,48 @@
-# Attachments, shapes, and emission placement
+# V4 Attachments, emission shapes and placement craft
 
-## Parent choice
+## Place particles where the design says they originate
 
-A ParticleEmitter must be parented to a BasePart or an Attachment inside a BasePart to render.
+A ParticleEmitter must be parented to a BasePart or an Attachment inside a BasePart. Use:
+- **BasePart:** when the supported emission volume/surface of the part is the intended source.
+- **Attachment:** when exact location and orientation matter.
+- **Character Attachment:** when the source must follow an animated rig point.
+- **World anchor:** a controlled temporary invisible part for a fixed-position effect.
 
-- **BasePart parent:** useful when particles should spawn throughout a part's supported volume or surface.
-- **Attachment parent:** use when the spawn point and orientation must be precise.
-- **Character attachment:** parent to the intended body part/rig attachment when an effect must follow that point through animation.
-- **World effect:** use a controlled invisible anchor part with a documented lifetime when the effect belongs at a fixed world position.
+Name Attachments by role. Document local position and orientation. Avoid relying on an arbitrary part origin.
 
-Avoid using a moving part's origin when the visual source is elsewhere. Place and orient the Attachment at the actual emission point.
+## Define the emission volume
 
-## Shape and direction
+Before tuning Rate or Speed, decide whether the source should be:
+- a point-like origin;
+- a broad surface;
+- a hollow/edge-biased form;
+- an enclosed volume;
+- a directional nozzle or arc source.
 
-Use the current ParticleEmitter Shape options in Studio and the API reference. Select Box, Sphere, Disc, or other documented shape according to the actual emission volume. ShapeStyle and ShapeInOut further affect how particles originate within or around the shape.
+Choose the actual supported Shape, ShapeStyle, ShapeInOut and EmissionDirection settings in Studio/API. Verify them rather than guessing property availability.
 
-Decide:
-- volume or surface;
-- inward, outward, or edge-biased emission;
-- narrow or broad spread;
-- local orientation;
-- whether the source moves while particles are alive.
+## Hero particles vs atmosphere
 
-Do not tune speed and spread before confirming the direction axis. Attachment orientation can change the resulting emission direction.
+A premium effect often separates:
+- **hero fragments:** sparse and designed, reinforcing the central shape;
+- **structural particles:** aligned to a ring, spiral, path or field;
+- **atmosphere:** smaller, quieter and lower contrast;
+- **peak accents:** brief, limited burst.
 
-## Motion inheritance
+These are roles, not required emitters. Use the smallest rig that preserves the intended image.
 
-- Use VelocityInheritance when particles should receive some movement from the source when emitted.
-- Use LockedToPart when already-emitted particles must remain attached to the moving source.
-- Use world-space movement when particles should drift away and remain behind.
+## Attachment orientation
 
-These are different visual behaviours. Do not enable both without a specific reason.
+Emission direction depends on Attachment/part orientation. Test the source while rotating it and while the owner animates. Ensure the emission axis remains correct and no particles spawn inside opaque geometry unintentionally.
 
-## Placement validation
+## Motion ownership
 
-Move and rotate the source while testing. Check that particles:
-- originate at the intended point;
-- emit in the correct local direction;
-- do not spawn inside opaque geometry unintentionally;
-- follow or detach from the source as specified;
-- remain visible from required camera angles.
+- VelocityInheritance transfers some source velocity to newly emitted particles.
+- LockedToPart keeps active particles following their source.
+- World-space motion allows emitted particles to drift away.
 
-## Common faults
+Do not enable motion options blindly. Define which particles are meant to stay attached and which must remain behind.
 
-- Wrong side: inspect Attachment orientation and EmissionDirection.
-- Particles follow unexpectedly: inspect LockedToPart and parent hierarchy.
-- Source movement is missing: inspect VelocityInheritance and source velocity.
-- Spread is too broad: reduce SpreadAngle before reducing particle count.
-- Volume looks hollow or uneven: inspect Shape/ShapeStyle and attachment placement.
+## Placement test
+
+Check source point, surface normal, direction, volume, animation, camera angle and collision/occlusion. A high particle count from the wrong origin is still an incorrect effect.

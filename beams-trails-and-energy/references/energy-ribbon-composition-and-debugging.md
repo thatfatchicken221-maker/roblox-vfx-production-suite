@@ -1,43 +1,44 @@
-# Energy ribbons, arcs, and directional composition
+# V4 Energy ribbon composition, branching and debugging
 
-## Establish the path
+## Start with one unmistakable path
 
-Draw the main path as a plain line or curve before adding texture. Decide whether the visual represents a connection, a travelling streak, a curved arc, or a ribbon left by movement.
+Draw the primary trajectory or contour before adding texture or extra ribbons. Establish where the path begins, where it leads, how it bends and what focal point it supports. Keep negative space around it.
 
-Use one primary route. Add branches only when they communicate a distinct relationship or focus the viewer's eye.
+## Designed layer stack
 
-## Layer hierarchy
+A strong energy ribbon may use:
+- a **body** with controlled width and lower contrast;
+- a **core** with a narrower, clearer value line;
+- an **edge accent** or travelling pulse for the focal beat;
+- sparse **atmospheric fragments** to suggest scale.
 
-A readable energy ribbon may use:
-- broad low-contrast body for mass;
-- narrow high-contrast core for direction;
-- one brief accent pulse for the focal event.
+Do not make every layer equally bright. Remove redundant paths until each remaining layer has a clear purpose.
 
-Avoid multiple equally bright overlapping Beams. They often merge into one noisy strip.
+## Branching grammar
 
-## Lightning-like visual language
-
-Use intentional directional breaks and controlled turns rather than random zigzags everywhere. Keep major branches subordinate to the main route. For a stylised arc, make the silhouette understandable even when texture is disabled.
+Branch only when the branches communicate something: an energy split, a forked direction, a controlled discharge or an area connection. Use a few larger deliberate branches rather than many random zigzags. Keep secondary branches subordinate to the hero path.
 
 ## Texture flow
 
-Texture scrolling reinforces travel direction. It does not replace moving the endpoints or animating the path. Check TextureMode, TextureLength, and TextureSpeed so the pattern is neither stretched nor too repetitive.
+Texture scrolling reinforces travel direction; it does not move endpoints or simulate projectile travel. Set TextureMode, TextureLength and TextureSpeed for clean repetition. Inspect whether the pattern slides consistently around curves and whether it distracts from the contour.
 
-## Cost and readability
+## Camera and depth
 
-- Use only the Segments needed for a smooth curve at intended distance.
-- Avoid unnecessary branches, duplicate ribbons, and dense particle overlays.
-- Test against bright backgrounds and opaque geometry.
-- Review whether FaceCamera improves the required view or harms spatial depth.
+Test FaceCamera on/off, front/side/oblique angles, close and distant views. Check that layered ribbons do not collapse into one white strip. A slight spatial offset may help depth, but excessive separation can make components look unrelated.
 
-## Troubleshooting
+## Performance
 
-- Several Beams read as a flat blob: remove layers or reduce value overlap.
-- Arc bends incorrectly: fix endpoint orientation before increasing curve values.
-- Texture looks static: confirm TextureSpeed and texture mode.
-- Texture swims oddly: inspect attachment motion and texture mapping.
-- Effect hides the object: reduce width/opacity and preserve negative space.
+Use only enough Beams and Segments for the intended silhouette at target distance. Limit dynamic light and particle companions. Test the full effect at concurrency, not only in an isolated viewport.
+
+## Debugging
+
+- Blob instead of ribbon: reduce overlapping width/brightness and restore negative space.
+- Random lightning clutter: remove branches and establish one route.
+- Curve kink: correct endpoint orientation and curve values.
+- Texture distortion: review mapping mode and length.
+- Effect hides target: lower opacity/width, change path and preserve open space.
+- Path snaps: inspect moving endpoints, ownership and teleport handling.
 
 ## Deliverable
 
-Record path shape, number of ribbons, attachment layout, curvature, width hierarchy, texture mode, animation owner, and camera review result.
+Record path drawing, hero/support roles, endpoint rig, width hierarchy, curve controls, texture settings, animation owner, camera test and cleanup behaviour.

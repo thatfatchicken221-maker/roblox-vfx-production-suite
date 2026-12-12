@@ -1,32 +1,50 @@
-# Timing, motion grammar and camera readability
+# V4 Timing, motion choreography and camera readability
 
-## Timing phases
-A complex ability may contain:
-- **Anticipation:** short gather or intent cue.
-- **Release:** clear transition from source to action.
-- **Travel:** directional motion if the mechanic has travel time.
-- **Peak/contact:** strongest and clearest visual moment.
-- **Recovery/decay:** return to normal scene readability.
+## Choreograph a visual sentence
 
-Not all effects need all phases. A quick state confirmation may need a single pulse and short fade.
+A major ability should feel like a designed sequence, not a simultaneous explosion of unrelated objects. Select the phases that serve the mechanic:
+- **signal:** establish intent or source;
+- **gather:** form converges or energy collects;
+- **charge:** energy/scale/rhythm escalates;
+- **release:** action leaves the source;
+- **travel:** path is readable while moving;
+- **reveal:** the hero form becomes clear;
+- **peak:** one memorable focal beat aligns with the game event;
+- **recoil:** brief reaction or controlled outward response;
+- **decay:** layers resolve and gameplay readability returns.
+
+A compact effect may skip most phases. Do not stretch every effect into a cinematic cutscene.
 
 ## Motion grammar
-Give each layer one dominant behaviour: expand, contract, travel, orbit, pulse, drift, flicker, reveal or dissolve. Avoid random motion on every axis.
 
-Use consistent easing and rhythm across an ability family. A charge that accelerates should have a visible reason; do not combine random speed, rotation and scale noise just to make it feel active.
+Give each layer one dominant behaviour: expand, contract, converge, travel, orbit, spiral, pulse, drift, peel, fracture or dissolve. Secondary motion should support the primary action.
 
-## Camera behaviour
-Beams and Trails are 2D projections in 3D space. FaceCamera may improve readability from moving camera angles but changes spatial appearance. Compare both settings. Check near-camera clipping and effect overlap with the player's own character.
+Use intentional easing:
+- slow-in for gathering;
+- accelerating motion for release/travel when justified;
+- brief crisp timing for the peak;
+- slower ease-out for lingering atmosphere.
 
-## Gameplay synchronisation
-The visual peak for confirmed success must be triggered by the validated game event. A local anticipation cue may begin immediately, but it must be cancellable if the server rejects or interrupts the action.
+These are starting principles, not universal curves. Match animation to ability speed and player response.
 
-## Accessibility and restraint
-- Keep bright flashes brief.
-- Avoid repeated full-screen brightness.
-- Do not communicate critical state by hue alone.
-- Preserve target visibility, aim, UI and critical scene geometry.
-- Offer reduced-effects settings for frequent or persistent effects when suitable.
+## Layer timing
 
-## Review sequence
-Review normal speed first. Use slow motion only to diagnose timing, collision, attachment jumps or particle issues. Record what was actually tested: camera, lighting, scene density, player count and quality tier.
+Stagger layers so the eye can understand them. Do not start every emitter, Beam, ring and light on the same frame. Define each layer's entry, peak, hold and exit. Keep the hero visible through the supporting animation and reserve the highest contrast for the focal beat.
+
+## Camera composition
+
+Test screen occupancy and angle dependence. The effect must not hide target silhouettes, aim, player position, UI, hazards or important map landmarks. Avoid placing the focal detail exactly where the crosshair or key interface sits.
+
+Beams and Trails are projected 2D surfaces in a 3D world. Compare FaceCamera on/off with moving camera angles. Check near-camera clipping, first-person overlap and distance readability.
+
+## Gameplay truth
+
+Local anticipation can start immediately when safe. Release may be predicted cosmetically only when the design has a cancellation path. Confirmed impact, hit, buff or success visuals must follow the validated gameplay event.
+
+## Restraint and accessibility
+
+Keep intense flashes brief, avoid repeated full-screen whiteouts, and do not communicate essential state by colour alone. Support reduced effect settings where persistent/high-frequency visuals warrant them.
+
+## Review order
+
+Review at real speed first. Use slow motion only to diagnose timing and movement. Capture the exact camera, scene, player count and quality tier used for approval.

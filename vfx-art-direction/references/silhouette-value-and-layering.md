@@ -1,45 +1,57 @@
-# Silhouette, value hierarchy, depth and camera composition
+# V4 Silhouette, value, depth and premium layer construction
 
-## Silhouette-first method
-1. Build the primary shape in plain white/grey.
-2. Test it against bright and dark backgrounds.
-3. Test front, side and oblique views.
-4. Reduce the form to a thumbnail or small on-screen size.
-5. Only after the shape reads, add material and motion layers.
+## Hero-shape discipline
 
-If the effect becomes understandable only after glow or texture is enabled, the base form is not finished.
+A premium effect has a recognisable primary form before it has decoration. Build the hero silhouette as a simple greybox first. It may be radial, directional, enclosing, flowing, fragmented or volumetric, but it must have intentional proportions and negative space.
 
-## Shape vocabulary
-- **Radial:** pulse, ring, area cue, source-centred burst.
-- **Directional:** travel, transfer, aim/flow cue.
-- **Enclosing:** shell, shield, containment, active boundary.
-- **Flowing:** stream, mist, ribbon, drifting field.
-- **Fragmented:** sparks, motes, stylised chips, short-lived accents.
-- **Volumetric:** custom mesh/parts when stable 3D mass is required.
+Review at:
+- thumbnail scale;
+- intended gameplay distance;
+- first-person and third-person camera;
+- front, side and oblique angles;
+- bright, dark and busy backgrounds.
 
-These are design options, not fixed gameplay meanings.
+If the hero disappears when glow and texture are disabled, redesign the shape instead of increasing brightness.
+
+## Shape and structure
+
+Prefer designed variation over repeated generic circles. Use controlled asymmetry, taper, interruption, scale contrast and silhouette rhythm. Secondary geometry should explain the main form: a shell can communicate containment, a narrow arc can define direction, and a segmented ring can imply an active boundary. Do not add these forms unless their role is clear.
 
 ## Value hierarchy
-A typical hierarchy:
-1. focal shape or confirmed event;
-2. support shape explaining direction or depth;
-3. low-contrast material texture;
-4. very brief accent.
 
-Do not make all layers equally bright, opaque or large. Preserve open space between the main form and secondary accents.
+Organise the image into a few deliberate value levels:
+1. focal hero region;
+2. structural support;
+3. low-contrast atmosphere/material detail;
+4. a short accent at the peak.
 
-## Depth and occlusion
-- Avoid transparent layers stacked at nearly the same depth unless their overlap is intentional.
-- Check effect visibility over the target character and level geometry.
-- Use ZOffset only for a deliberate particle render-order correction; do not use it as a general geometry-placement fix.
-- Ensure world-space effects do not clip through surfaces unexpectedly.
-- Review camera-facing projections from different angles.
+Do not make all layers white, fully opaque or equally bright. Protect dark separation around the hero so its contour remains visible.
 
-## Lighting discipline
-ParticleEmitter LightEmission affects blending; it is not a world light source. LightInfluence controls environmental lighting influence. Use a real PointLight/SpotLight only when nearby geometry must actually illuminate, and control range, brightness, shadows and lifetime.
+## Depth architecture
 
-## Camera and scale tests
-Inspect actual first/third-person field of view, close range and maximum useful distance, standard camera movement and character animation, crowded backgrounds, and multiple copies of the effect at once.
+Design in spatial planes:
+- foreground accent only when it adds perspective;
+- hero/core occupies the primary focal plane;
+- mid-layer structure frames or reinforces it;
+- far particles/atmosphere add scale without filling every gap.
+
+Use offset, scale variation and motion parallax intentionally. Avoid stacking multiple transparent surfaces at nearly identical depth. Check intersections with the character, map geometry and camera clipping.
+
+## Material readability
+
+The silhouette should suggest material even before texture:
+- crystal/glass: crisp planes, facets, edge highlights and controlled transparency;
+- energy: directional flow, coherent core, controlled breakup;
+- mist: soft contour, low contrast, slow drift and density variation;
+- liquid: continuous mass, cohesive surface and deliberate splash shapes;
+- metal: stable hard forms and controlled highlight zones.
+
+These are broad visual cues, not shader guarantees. Implement only with Roblox properties and assets that actually exist.
+
+## Light discipline
+
+LightEmission changes particle blending; it does not light the world. Use a real PointLight/SpotLight only where surrounding geometry should respond. Keep the light selective, short-lived and limited in range. Do not turn every particle into a light source.
 
 ## Pass/fail
-Pass when the main contour stays recognisable, no decorative layer steals focus, and the effect remains readable without bloom. If it fails, simplify overlap and contrast before increasing brightness.
+
+Pass only when the hero reads without polish, support layers create depth rather than clutter, and the complete result remains composed against real gameplay backgrounds. If it fails, remove layers and fix value separation before adding visual intensity.

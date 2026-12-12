@@ -1,59 +1,57 @@
-# Beam geometry, curvature, and property design
+# V4 Beam geometry, curvature and line styling
 
-## Required topology
+## Topology
 
-A Beam connects two Attachments through its Attachment0 and Attachment1 properties. The Beam and both endpoint Attachments must be descendants of Workspace for the Beam to render. A common hierarchy is:
+A Beam joins Attachment0 and Attachment1. The Beam and both attachments must be descendants of Workspace to render. Use a named effect root and keep endpoint anchors easy to inspect.
 
-```text
-Workspace
-└── EffectRoot
-    ├── StartAnchor
-    │   └── BeamStart
-    ├── EndAnchor
-    │   └── BeamEnd
-    └── EnergyBeam
-```
+## Cubic curve model
 
-For a moving effect, parent or update the anchors deliberately. Avoid a Beam whose endpoints are still attached to deleted or streamed-out objects.
-
-## Cubic Bézier shape
-
-Roblox Beams use a cubic Bézier curve with four conceptual control points:
-- P0: Attachment0 world position.
-- P1: CurveSize0 studs along the positive X direction of Attachment0.
-- P2: CurveSize1 studs along the negative X direction of Attachment1.
+The curve uses four conceptual Bézier points:
+- P0: Attachment0 world position;
+- P1: offset from P0 along Attachment0's positive X direction by CurveSize0;
+- P2: offset from P3 along Attachment1's negative X direction by CurveSize1;
 - P3: Attachment1 world position.
 
-Attachment orientation affects the curve. Moving only positions may not produce the expected bend when the local axes are not aligned.
+The attachment orientations determine the tangent directions. Adjust their orientation before making arbitrary CurveSize changes.
 
-## Property decision guide
+## V4 path hierarchy
 
-| Property | Design purpose | Review |
+For a layered energy path, decide:
+- **hero path:** owns direction and main silhouette;
+- **support path:** adds depth, width contrast or a second movement rhythm;
+- **accent path:** brief high-contrast pulse or edge detail.
+
+Each path needs a different job. Several identical Beams do not create premium depth.
+
+## Property design matrix
+
+| Property | Main purpose | Quality question |
 |---|---|---|
-| Width0 / Width1 | Start/end thickness | Clear contour and taper |
-| CurveSize0 / CurveSize1 | Curvature control | No accidental kink |
-| Segments | Curve smoothness | Smooth enough at target distance |
-| FaceCamera | Camera-facing projection | Check side views |
-| Color / Transparency | Value and gradient over length | Focal point remains visible |
-| Texture / TextureMode | Pattern mapping | No stretched or crowded repetition |
-| TextureLength / TextureSpeed | Repetition and motion | Directional flow supports travel |
-| LightEmission / LightInfluence | Blend and environment response | Avoid washed-out appearance |
+| Width0 / Width1 | Start/end width | Is the taper intentional? |
+| CurveSize0 / CurveSize1 | Curve control | Does the path flow naturally? |
+| Segments | Curve sampling/smoothness | Is it smooth at target distance? |
+| FaceCamera | Projection behaviour | Does it remain readable from moving views? |
+| Color / Transparency | Value/colour along path | Is the focal zone clear? |
+| Texture / TextureMode | Pattern mapping | Is the pattern clean and not stretched? |
+| TextureLength / TextureSpeed | Repetition and flow | Does movement reinforce path direction? |
+| LightEmission / LightInfluence | Blend response | Are details retained on bright/dark backgrounds? |
 
-## Reliable tuning order
+Ensure Segments is sufficient for the number of Color/Transparency keypoints and the smoothness required at the intended camera distance. Do not raise it without a visual reason.
 
-1. Assign both attachments and confirm the Beam renders.
-2. Set width with a plain colour.
-3. Tune curve size and endpoint orientation.
-4. Check from at least three camera angles.
-5. Add colour and transparency gradients.
-6. Add texture and speed only when it improves motion or material identity.
-7. Tune Segments after the shape is established.
+## Tuning order
+
+1. Set endpoints and confirm render.
+2. Establish path and tangent directions.
+3. Set width and taper.
+4. Tune curve and review multiple angles.
+5. Add value/color/transparency hierarchy.
+6. Add texture flow only when it enhances material or travel.
+7. Tune segment count for actual quality needs.
 
 ## Troubleshooting
 
-- Invisible Beam: inspect both attachment assignments, hierarchy, and Workspace ancestry.
-- Wrong bend: inspect attachment orientation and both CurveSize values.
-- Flat or edge-on appearance: test FaceCamera and view angle.
-- Stretched texture: review TextureMode and TextureLength.
-- No visible flow: animate TextureSpeed or endpoints intentionally; texture scrolling is not endpoint motion.
-- Jagged curve: raise Segments only as much as the camera requires.
+- Flat/edge-on: compare FaceCamera and the view direction.
+- Wrong bend: inspect endpoint local X axes and CurveSize.
+- Jagged: inspect curve complexity and Segments.
+- Texture crowded/stretched: correct TextureMode and TextureLength.
+- Direction unclear: move endpoints or tune TextureSpeed intentionally; texture scroll alone is not object travel.

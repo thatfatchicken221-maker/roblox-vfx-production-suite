@@ -1,37 +1,59 @@
-# Reference analysis and originality workflow
+# V4 Reference analysis, premium craft and originality
 
-## Analyse references systematically
+## Analyse what makes a reference feel expensive
 
-For every supplied image/video, record direct observations separately from interpretation.
+Inspect these dimensions separately:
 
-| Dimension | Questions |
+| Dimension | Inspect |
 |---|---|
-| Silhouette | What is the outer contour? Which feature makes it recognisable? |
-| Proportion | What is broad, thin, long, compact or asymmetric? |
-| Value | Where is the focal brightest/darkest area? |
-| Colour | Which hue is structural and which is only an accent? |
-| Material | Does it read as energy, smoke, glass, liquid, crystal, dust or hard light? |
-| Motion | Does it expand, travel, orbit, ripple, flicker, trail or settle? |
-| Timing | Is there anticipation, peak, hold, loop or decay? |
-| Camera | Which features survive a side view, oblique view and distance? |
-| Layering | What is primary, secondary and decorative? |
-| Technical implication | Which Roblox primitives could plausibly create the observed appearance? |
+| Signature shape | Silhouette, proportion, asymmetry, negative space |
+| Form construction | Core volume, supporting geometry, layered planes |
+| Material | Surface response, transparency, roughness impression, edge behaviour |
+| Value design | Focal bright/dark zones, contrast falloff, separation |
+| Colour | Main family, secondary hue, narrow accent, environment interaction |
+| Depth | Foreground/midground/background, parallax, overlap, occlusion |
+| Motion | Path, acceleration, rotation, orbit, expansion, secondary motion |
+| Timing | Anticipation, reveal, peak, lingering detail, decay |
+| Lighting | Emissive regions vs actual illumination, shadow/contrast control |
+| Camera | Screen occupancy, scale, angle dependence, readability |
+| Detail | Texture fidelity, particle variation, clean seams, micro accents |
+| Cohesion | Shared grammar across related effects |
 
-Use labels:
-- **Observed:** directly visible in the reference.
-- **Inferred:** likely explanation, not confirmed by the image.
-- **Chosen:** deliberate production decision for this build.
+Record each note as:
+- **Observed:** directly visible.
+- **Inferred:** likely explanation, not confirmed.
+- **Chosen:** a deliberate implementation decision.
 
-## Originality transformation
-Do not reproduce another creator's distinctive signature arrangement by changing only its colour. Derive a new effect by changing several meaningful dimensions: core silhouette/proportions; shape vocabulary/layer layout; motion grammar/timing; material/edge treatment; palette/value hierarchy; scale/camera composition.
+Never invent hidden geometry, shader behaviour or implementation facts from a screenshot.
 
-Use supplied assets only when the user owns them or has permission. Do not convert unlicensed artwork into a texture sheet.
+## Build an original direction from broad quality principles
 
-## Build from evidence
-First make a plain silhouette blockout. Compare the result to the reference's abstract design principles, not pixel-for-pixel similarity. Add only details that support the concept.
+When a user cites AAA, NTE or SOL'S RNG as quality references, translate that into:
+- premium silhouette and form design;
+- cinematic reveal and readable focal moment;
+- multi-layer energy with controlled hierarchy;
+- rich but consistent material identity;
+- depth and camera-aware composition;
+- confident motion and polished transitions;
+- scale and spectacle without losing gameplay clarity.
 
-## Reference insufficiency
-If a reference hides the anchor, timing, back side or scale, state the uncertainty. Do not silently guess a technical structure from a single still image. Ask for another view only when the missing information materially changes the build.
+Do not replicate a particular signature arrangement, exact texture, character effect, logo, UI, sound or proprietary asset. A palette swap is not meaningful originality. Change several major design dimensions: form, layer construction, timing, material grammar, motion path and composition.
 
-## Acceptance
-The result should feel native to the target game's art direction, preserve the useful reference principles, and have a distinct original silhouette and timing identity.
+## Reference board format
+
+For each reference, create a compact analysis card:
+1. What is the hero shape?
+2. What is the main material impression?
+3. Which layer creates depth?
+4. What is the exact visual peak?
+5. How does it move and decay?
+6. What remains readable at thumbnail size?
+7. Which idea can inspire an original effect without copying the design?
+
+## No-reference workflow
+
+If there is no reference image or video, do not pretend to analyse one. Propose an original mini art direction first: three shape words, two material words, a palette/value map, a depth strategy and a motion rhythm. Then build the effect.
+
+## Evidence-led approval
+
+Compare the greybox against the intended silhouette and the polished version against its brief. The final must preserve the reference's broad quality lessons while having its own identifiable identity. If the final only looks “premium” when blown out with bloom, it has failed the material and value test.

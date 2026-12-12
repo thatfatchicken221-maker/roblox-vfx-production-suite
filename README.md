@@ -1,56 +1,82 @@
-# Roblox VFX Production Suite V3.0
+# Roblox VFX Production Suite V4.0
 
-**Five specialised skills · 20 production references · Markdown-only RoPilot package**
+**5 specialist skills · 20 focused references · 4 references per skill · Markdown-only RoPilot package**
 
-V3.0 is a production-system upgrade, not a label-only revision. It preserves five VFX disciplines and four-reference import structure while deepening design contracts, Roblox API accuracy, multiplayer event architecture, lifecycle handling, profiling and release QA.
+V4.0 makes **premium AAA / NTE-inspired cinematic presentation and SOL'S RNG-scale VFX spectacle** a mandatory visual acceptance standard across the entire suite. It is a design target, not a claim that Roblox can reproduce every proprietary rendering feature of another game or that this pack has been Studio-tested.
+
+The goal is not “more particles.” The goal is deliberate, layered, high-fidelity effects with a powerful silhouette, convincing material language, controlled lighting, authored motion, strong timing, cinematic composition and professional polish—while keeping gameplay readable and performance measurable.
+
+## Mandatory V4 visual quality gate
+
+Every major effect must pass all gates before it is called complete:
+
+1. **Hero silhouette:** unmistakable at gameplay distance with glow, texture and secondary layers disabled.
+2. **Material identity:** the visual reads clearly as energy, crystal, liquid, smoke, metal, flame-like stylisation, light or another chosen material—not generic neon.
+3. **Layer hierarchy:** a designed core, secondary structure and restrained accents each have a distinct job. No random layer stacking.
+4. **Depth and volume:** spatial form, parallax, occlusion and perspective feel intentional. A flat billboard is used only when the effect needs one.
+5. **Motion choreography:** anticipation, acceleration, release, travel, impact, recoil and decay are timed to the mechanic. Use only the phases the effect needs.
+6. **Lighting discipline:** contrast, emissive blending, selective real lights and environment response are balanced. Bloom is never used to hide weak geometry.
+7. **Camera composition:** the effect reads in real gameplay framing and does not drown the character, target, UI or environment.
+8. **Micro-detail polish:** edge quality, texture resolution, flipbook pacing, small accents and transitions are authored—not random noise.
+9. **Consistency:** effect families share shape language, material grammar, palette logic, timing and level of finish.
+10. **Performance fallback:** Full, Reduced and Minimal versions preserve the essential gameplay message and are tested at expected concurrency.
+
+**Automatic rejection:** generic default particles; a single oversized neon ball passed off as a finished ultimate; random sparks with no visual hierarchy; excessive bloom/whiteout; unmotivated rotating rings; unreadable layered transparency; placeholder glyphs/text; copied signature effects; or a claim of AAA quality based only on brightness or particle count.
 
 ## Skill map
 
-| Skill | Owns | Output |
+| Skill | Owns | Required output |
 |---|---|---|
-| `vfx-art-direction` | Visual design and reference translation | Brief, silhouette, layer plan, timing and acceptance |
-| `particle-systems` | ParticleEmitter construction and authoring | Emitter hierarchy, property/sequence plan, texture and density checks |
-| `beams-trails-and-energy` | Beam and Trail production | Attachment rig, curve/ribbon settings, motion and lifecycle |
-| `ability-and-impact-vfx` | Gameplay effect sequences and states | State map, timing, event anchors, cancellation and visual feedback |
-| `vfx-scripting-performance` | Luau integration and runtime validation | Event contract, dispatcher, cleanup, quality tiers, profiling and QA |
+| `vfx-art-direction` | Art direction, reference translation, quality gate | Visual brief, mood/material board, silhouette, layer stack, choreography and review scorecard |
+| `particle-systems` | ParticleEmitter craft and animated particle material | Emitter rig, shape/motion plan, authored lifetime curves, texture/flipbook spec and density budget |
+| `beams-trails-and-energy` | Beams, Trails, ribbons and energy geometry | Rigged paths, curvature, width hierarchy, texture flow and camera-tested motion |
+| `ability-and-impact-vfx` | Full ability choreography, impacts, auras and state changes | State map, timed phases, event anchors, signature moments and cancellation path |
+| `vfx-scripting-performance` | Luau runtime, event architecture and optimisation | Validated event contract, client renderer, lifecycle, pooling rules, quality tiers and profiling evidence |
 
-Each skill contains one `SKILL.md` plus exactly four focused Markdown references. There are five skills and 20 references. The five instruction files and 20 references are all Markdown so RoPilot can import the complete skill content without separate script files being omitted.
+Each skill contains one `SKILL.md` and exactly four Markdown references. Keep these five specialist skills separate when importing. Do not merge this pack with Blender modelling or UI/UX engineering skills.
 
-## V3 production workflow
+## V4 production workflow
 
-1. **Define the event and audience.** Identify what the visual communicates, who sees it, its anchor and how often it can occur.
-2. **Analyse supplied references.** Record observable silhouette, value, shape, motion and timing. Separate observations from guesses.
-3. **Design the effect contract.** Specify hierarchy, timing, property curves, asset dependencies, owner, cancellation and acceptance criteria.
-4. **Build the greybox.** Test silhouette and motion with plain shapes before glow, gradients or texture.
-5. **Implement with the correct Roblox primitive.** Use ParticleEmitter, Beam, Trail or simple geometry according to actual system behaviour.
-6. **Integrate safely.** Server validates the game event; client renders cosmetic presentation from a small allowlisted payload.
-7. **Clean up on every exit.** Handle expiry, cancel, interrupt, character removal, respawn and reuse.
-8. **Profile real load.** Test peak overlap, draw calls, transparency, frame time and target device classes.
-9. **Record release evidence.** State exactly what was tested and what remains unverified.
+1. **Understand the mechanic.** Identify the true game event, audience, anchor, camera, gameplay risk and concurrency.
+2. **Study references.** Analyse supplied references for silhouette, material, form, lighting, motion, rhythm and framing. Separate observation from inference.
+3. **Art-direct a signature effect.** Define a distinct original identity for the effect family and its role in the game's overall visual language.
+4. **Block the hero shape.** Prove the silhouette in greybox before adding particles, texture, bloom or detail.
+5. **Build depth and layers.** Establish core, structural support, atmosphere and accents, each with a clear visual purpose.
+6. **Choreograph motion.** Time every layer against the real event and camera, then define interruptions and decay.
+7. **Implement with the correct Roblox systems.** Use ParticleEmitter, Beam, Trail, parts/meshes, lights and TweenService intentionally.
+8. **Integrate safely.** Server confirms gameplay truth; clients render cosmetic presentation from allowlisted event data.
+9. **Validate at full load.** Test camera angles, backgrounds, overlapping effects, player counts and quality tiers.
+10. **Release with evidence.** Document visual gate results, runtime tests, measured performance and limitations.
 
-## Cross-suite responsibilities
+## Reference-led visual direction
 
-- VFX Art Direction decides what the effect should communicate and how it should look.
-- VFX Particle/Beam/Trail skills decide which Roblox runtime systems produce that look.
-- VFX Scripting owns event flow, lifecycle and performance.
-- Blender Production Suite owns custom 3D mesh authoring when a stable model is required.
-- UI/UX Production Suite owns interface/screen-space interaction and UI visual hierarchy.
+Use a reference when supplied. If none is supplied, propose a concise original style board before construction: silhouette family, material vocabulary, palette/value map, lighting approach, motion grammar and quality target. Never pretend to have viewed references that were not provided.
 
-Do not duplicate a full Blender modelling or UI engineering workflow inside the VFX pack. Define the handoff and keep one consistent art direction.
+Use AAA/NTE as broad quality aspirations: cinematic readability, crafted materials, layered depth, coherent art direction and premium presentation. Use SOL'S RNG as a broad spectacle aspiration: dramatic scale, satisfying reveals, strong energy layering and memorable timing. **Do not copy distinctive proprietary effect designs.** Build an original visual identity for the user's game.
+
+## Cross-suite ownership
+
+- VFX Art Direction decides what the effect communicates and how it should look.
+- Particle / Beam / Trail skills own the Roblox runtime construction of those elements.
+- VFX Scripting owns event flow, object lifecycle, client/server boundaries and performance.
+- Blender Production Suite owns custom mesh modelling and mesh asset preparation.
+- UI/UX Production Suite owns interface layout and screen-space interaction.
+
+Coordinate handoffs; do not duplicate entire Blender or UI workflows inside this pack.
 
 ## RoPilot import
 
-Import the five skill folders as separate skills. Expected per-skill structure: one `SKILL.md` and four Markdown references. The main instruction file plus four references may display as five Markdown files in an importer.
+Import the five skill folders as separate skills. Each folder should contain exactly one `SKILL.md` and four Markdown references. A tool that shows five Markdown files per skill is showing the instruction file plus its four references.
 
-Read the matching skill and its four references for each task. A file existing in GitHub does not prove RoPilot has loaded it.
+Replace the existing VFX skills with the V4 versions. Leave other separate skill packs enabled; they cover different disciplines.
 
-## Code and testing
+## Code, verification and limits
 
-Luau examples are implementation patterns, not automatically executed scripts or a complete game framework. Adapt service paths, instance names, game state and event contracts to the actual experience. Test in Roblox Studio, inspect Output, use multi-client tests and profile on target device classes.
+Code examples are implementation patterns, not automatically executed scripts or a complete game framework. Adapt service paths, names, permissions, event source and game state to the real experience. Test in Roblox Studio, inspect Output, use multi-client tests and profile target devices.
 
-The pack cannot claim Studio testing or measured performance without actual evidence. Avoid universal numeric performance promises; build budgets from the target game and actual measurements.
+A repository commit verifies the text files and folder structure only. It does not prove RoPilot import, visual quality in Studio, asset availability or measured performance. Never claim those tests without evidence. Roblox engine capabilities and Creator Hub documentation can change; consult current API documentation when uncertain.
 
-## Current Creator Hub references
+## Creator Hub references
 
 - [ParticleEmitter API](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter)
 - [Beams guide](https://create.roblox.com/docs/effects/beams)
@@ -63,4 +89,4 @@ The pack cannot claim Studio testing or measured performance without actual evid
 - [Improve performance](https://create.roblox.com/docs/performance-optimization/improve)
 - [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler)
 
-This independently authored skill pack is not an official Roblox product. Roblox APIs and Studio interfaces can change; consult the current Creator Hub when a property or behaviour is uncertain.
+This independently authored skill pack is not an official Roblox product.

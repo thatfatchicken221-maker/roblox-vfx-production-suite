@@ -1,46 +1,73 @@
 ---
 name: particle-systems
-description: Engineer Roblox ParticleEmitter systems with correct parenting, emission shapes, property sequences, bursts, motion, texture/flipbook validation, density estimates, and lifecycle management.
+description: Build premium Roblox ParticleEmitter systems with authored particle materials, controlled density, high-fidelity silhouette support, nuanced motion, lifetime/flipbook animation and a mandatory AAA/NTE/SOL'S RNG-inspired visual quality gate.
 ---
 
-# Particle Systems — V3.0
+# Particle Systems — V4.0
 
 ## Mission
-Build purposeful, predictable ParticleEmitter systems. Start with the source and motion, then shape the particle's life, then texture and polish. Do not use particle count as a substitute for design.
+
+Engineer particles that contribute to an art-directed effect rather than looking like default Roblox emitters. The V4 target is premium material presentation, purposeful density, layered motion, clean texture work and a distinct visual rhythm.
+
+Particle count is not quality. Every emitter needs a visual role.
+
+## Mandatory particle quality gate
+
+- The particle shape reads at target distance without bloom.
+- Texture and alpha edges are clean on light and dark backgrounds.
+- Motion supports the material and main effect direction.
+- Size, transparency and colour sequences are authored across the full lifetime.
+- Density is deliberate at both single-effect and peak-concurrency scale.
+- Supporting particles do not obscure the hero silhouette.
+- Full, Reduced and Minimal variants retain the gameplay message.
+- Asset permissions, flipbook layout and Studio playback are verified.
+- Cleanup is defined for one-shot, looped, cancelled and owner-removed effects.
+
+Reject default particle spam, identical repeated sprites, oversized opaque particles, square alpha halos, random motion and texture sheets with visible seams.
 
 ## Production order
-1. Choose continuous emission, one-shot burst, or a controlled hybrid.
-2. Choose BasePart or Attachment parenting. Use an Attachment for precise source position and orientation.
-3. Select the emission shape and in/out/partial settings that match the required volume.
-4. Set initial Speed and SpreadAngle, then evaluate Acceleration, Drag and VelocityInheritance.
-5. Define Size, Transparency and Color over normalized lifetime.
-6. Choose Orientation and LockedToPart based on whether particles should face the camera, align to motion, or stick to the source.
-7. Tune Rate and Lifetime together and estimate simultaneous particles.
-8. Validate LightEmission, LightInfluence and Brightness against the actual environment.
-9. Add an approved texture or flipbook only after motion and silhouette work.
-10. Define stop, immediate clear, natural decay, cancellation and owner-removal behaviour.
-11. Test all effect layers together at real concurrency and target device quality.
 
-## Technical decisions
-- A ParticleEmitter must be parented to a BasePart or an Attachment within one to render.
-- Enabled with non-zero Rate creates continuous emission. Emit(count) creates a discrete burst.
-- Rate affects future emission; changing it does not change particles already active.
-- Speed is selected when particles emit. Acceleration affects active and future particles; Drag affects ongoing motion.
-- Lifetime is chosen per emitted particle from the configured range. Changing Lifetime does not rewrite active particles' chosen lifetime.
-- Size, Color and Transparency are evaluated along each particle's own lifetime.
-- LockedToPart makes active particles move with their source. VelocityInheritance transfers source velocity to new particles; they are not interchangeable.
-- Disabled stops new emission. Clear() immediately removes all existing particles.
-- LightEmission blends particle texture with background colours; it does not illuminate nearby world geometry.
-- LightInfluence controls how much environmental lighting affects the particle. Brightness scales emitted light when LightInfluence is zero.
+1. Choose a particle role: core fragment, spark, motes, embers, mist, shards, energy flecks, dust, streak or another defined material cue.
+2. Decide continuous, burst or hybrid emission.
+3. Choose BasePart or Attachment parenting and place the source precisely.
+4. Select emission shape and local direction.
+5. Set Speed/Spread, then Acceleration/Drag and source motion behaviour.
+6. Author Lifetime, Size, Transparency, Color and where relevant Squash/Rotation.
+7. Choose Orientation and test moving camera views.
+8. Tune Rate/Emit count and estimate active count at peak.
+9. Validate LightEmission, LightInfluence and Brightness in the target environment.
+10. Add approved textures/flipbooks after silhouette and motion work.
+11. Stagger layers and use separate emitters only for distinct roles.
+12. Define stop, natural decay, Clear(), cancel, respawn and reuse rules.
+13. Test the full system at expected concurrency and all quality tiers.
 
-## Density planning
+## Particle material craft
+
+Use a designed family of shapes and textures. Preserve edge cleanliness and a consistent material language. Vary size/rotation/velocity within a controlled envelope; not every particle should be identical, but randomisation must not destroy the visual rhythm.
+
+For premium energy effects, separate the particles that define the hero shape from particles that add atmosphere. Atmosphere is subordinate and should leave negative space around the core.
+
+## Technical rules
+
+- A ParticleEmitter must be parented to a BasePart or an Attachment inside one to render.
+- Enabled with non-zero Rate creates continuous emission; Emit(count) creates a discrete burst.
+- Disabled stops new emission; Clear() immediately removes existing particles.
+- Rate, Speed and Lifetime changes do not rewrite all properties of already-emitted particles.
+- Size, Transparency and Color sequences are evaluated across each particle's own lifetime.
+- Acceleration affects motion; Drag slows particles; LockedToPart and VelocityInheritance have different behaviours.
+- LightEmission is a blending control, not a world light.
+- A ParticleEmitter flipbook must match the uploaded sheet layout and asset configuration.
+
+## Density estimate
+
 For a steady emitter, estimate average active particles as:
 
 `average active ≈ Rate × average Lifetime`
 
-This is a planning estimate, not an engine guarantee. Add burst peaks, all emitters, every overlapping effect and every visible player. Measure the busiest expected moment.
+Treat this as a planning estimate, not a hard engine guarantee. Add burst overlap, every active emitter and all visible players. Profile the busiest expected moment.
 
-## Build standards
-Use named attachments and emitters, reusable templates, consistent texture families and documented property values. Keep scripts from rewriting many emitter properties every frame. Verify uploaded image permission and the actual flipbook asset in Studio.
+## Deliverable
 
-Read the four references for placement, property tuning, lifetime/motion and texture production.
+Return hierarchy, attachment positions/orientations, particle roles, key property values, lifetime curves, texture/flipbook specification, density estimate, cleanup contract, quality tiers and QA evidence.
+
+Read all four references before building a production particle family.

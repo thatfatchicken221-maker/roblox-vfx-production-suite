@@ -1,43 +1,52 @@
-# VFX integration, QA, and release checklist
+# V4 VFX visual QA, integration and release scorecard
 
-## Visual QA
+## A. Visual quality gate
 
-- [ ] The effect communicates the intended gameplay message.
-- [ ] Primary silhouette reads at target camera distance.
-- [ ] The focal moment is timed to the validated event.
-- [ ] It reads on bright and dark backgrounds.
-- [ ] It does not obscure important characters, UI, or geometry.
-- [ ] No random placeholder text, symbols, or asset labels appear.
-- [ ] No unintended particle squares, texture seams, or flipbook frame errors appear.
+- [ ] Hero silhouette reads with glow/texture/support layers disabled.
+- [ ] Signature shape and material identity are distinct, not generic.
+- [ ] Primary, structural, atmosphere and accent roles are clear.
+- [ ] Depth, negative space and occlusion are intentional.
+- [ ] Motion has authored timing, direction and a memorable focal beat.
+- [ ] Texture edges, flipbook frames and transitions are clean.
+- [ ] Lighting preserves form; no bloom-only readability or whiteout.
+- [ ] Bright/dark backgrounds and real camera angles are reviewed.
+- [ ] Target, character, UI and critical geometry stay visible.
+- [ ] Related effects share the project's material and motion language.
+- [ ] Full, Reduced and Minimal versions preserve core meaning.
 
-## Functional QA
+Any failed core item means Revise.
 
-- [ ] Correct trigger and anchor are used.
-- [ ] Client/server ownership is correct.
-- [ ] Unknown effect keys and malformed payloads fail safely.
-- [ ] Repeated triggers do not create unintended loops.
-- [ ] Cancellation stops all ongoing layers.
-- [ ] Character respawn/removal cleans up owned effects.
-- [ ] Missing template does not break gameplay.
-- [ ] Beam and Trail endpoints remain valid.
-- [ ] ParticleEmitters and Trails stop/clear correctly.
+## B. Functional and network QA
 
-## Performance QA
+- [ ] Correct game event and anchor are used.
+- [ ] Server owns gameplay truth.
+- [ ] Client effect keys are allowlisted.
+- [ ] Malformed, non-finite or unknown payloads fail safely.
+- [ ] Rejected/predicted actions cancel their cosmetic anticipation.
+- [ ] Repeated triggers do not create duplicate loops.
+- [ ] Character respawn/removal cleans owned effects.
+- [ ] Missing templates fail safely without breaking gameplay.
+- [ ] Beam/Trail endpoint ownership remains valid.
+- [ ] ParticleEmitters, Beams and Trails stop/clear correctly.
+- [ ] No obsolete visuals remain after teleport, target swap or cancel.
 
-- [ ] Tested with expected simultaneous players/effects.
-- [ ] Tested with the reduced quality tier.
+## C. Performance QA
+
+- [ ] Expected player/effect concurrency is tested.
 - [ ] Peak overlap has been inspected.
-- [ ] No unbounded connections, tasks, or Instance growth.
-- [ ] No unnecessary property updates every frame.
-- [ ] Pool reset verified if pooling is used.
-- [ ] Mobile or lower-powered device class reviewed.
+- [ ] Full, Reduced and Minimal tiers are tested.
+- [ ] No unbounded tasks, connections, or Instance growth.
+- [ ] No unnecessary per-frame property updates.
+- [ ] Pool reset is verified if pooling is used.
+- [ ] Target device classes and graphics settings are documented.
+- [ ] Before/after profiling uses repeatable conditions.
 
-## Release record
+## D. Release record
 
-Record effect name/version, template path, required assets, trigger, owner/anchor, duration, network event, expected concurrency, quality fallback, test devices/scenes, unresolved issues, and actual Studio validation date.
+Record effect ID/version, template path, asset dependencies/permissions, trigger/event contract, anchor and owner, expected duration/frequency, concurrency, quality tiers, test scene, device/graphics setting, Studio validation date, measured symptoms, unresolved issues and known limitations.
 
 ## Definition of done
 
-An effect is complete only when its design brief, instance hierarchy, code ownership, cancellation and cleanup rules, and QA evidence are documented. “Looks good in the editor” is not enough; test at normal speed in a representative gameplay scene.
+An effect is complete only when its V4 visual gate, event contract, lifecycle and cleanup, device fallback, functional QA and profiling evidence are documented.
 
-Never report “Studio tested” or “optimised” unless the stated tests were actually performed.
+“Looks good in the editor,” “more particles,” or “AAA quality” are not test results. State what was actually built and tested. Never claim Studio-tested or optimised unless those checks were performed.
