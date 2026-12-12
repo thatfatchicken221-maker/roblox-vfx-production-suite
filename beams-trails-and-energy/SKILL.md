@@ -1,57 +1,51 @@
 ---
 name: beams-trails-and-energy
-description: Build readable Roblox Beam and Trail systems using correct Attachment topology, cubic Beam curvature, ribbon width, texture motion, segment lifetime, and robust start/stop handling.
+description: Produce Roblox Beam and Trail systems with correct Attachment topology, mathematically understood curvature, keypoint-aware Segments, texture mapping, ribbon width/lifetime, rig ownership, and reliable cleanup.
 ---
 
-# Beams, Trails, and Energy — V2.0
+# Beams, Trails and Energy — V3.0
 
-## Role
+## Mission
+Build controlled line-based effects: live links, arcs, streams, ribbons and motion history. Choose the primitive based on behaviour before designing appearance.
 
-Own line-based VFX: connections, arcs, ribbons, energy paths, movement traces, and stylised motion accents. Choose Beam for a live connection between two attachments and Trail for a historical ribbon recorded as attachments move.
+## Select the correct system
+- **Beam:** a live textured surface connecting Attachment0 and Attachment1.
+- **Trail:** a ribbon recording two attachments' positions over time.
+- **ParticleEmitter:** detached supporting motes, sparks or soft material.
+- **Part/MeshPart:** a stable 3D form when a projected ribbon cannot deliver the required silhouette.
 
-## Choose the correct primitive
+A Beam is not a projectile simulation. A Trail is not a live connection. Move endpoints or source objects explicitly.
 
-- **Beam:** draws a textured surface between Attachment0 and Attachment1. It is suited to a live link, arc, stream, tether-like visual, or energy connection.
-- **Trail:** records the positions of two attachments as they move, creating a ribbon that remains for each segment's Lifetime. It is suited to motion history.
-- **ParticleEmitter:** use for detached motes, sparks, or soft surrounding texture.
-- **Mesh/Part:** use when a stable 3D silhouette is required instead of a view-dependent 2D projection.
+## Beam production workflow
+1. Create two correctly oriented Attachments.
+2. Assign Attachment0/Attachment1 and ensure all required objects are descendants of Workspace.
+3. Start with a solid colour and basic width.
+4. Tune CurveSize0/CurveSize1 using attachment orientation.
+5. Set Width0/Width1 and Segments.
+6. Ensure Segments is sufficient for every Color and Transparency sequence: at least one fewer segment than the number of keypoints in each sequence.
+7. Add texture and choose TextureMode/TextureLength intentionally.
+8. Tune TextureSpeed only if moving texture improves path direction.
+9. Test FaceCamera on/off from real camera angles.
+10. Disable and clean up the effect when its owner or event ends.
 
-Do not use a Beam as a projectile simulator. Move the attachments or animate the source object explicitly.
+## Trail production workflow
+1. Place two edge Attachments at a stable separation.
+2. Assign them to the Trail before enabling.
+3. Set width, Lifetime, MaxLength and MinLength for the required path.
+4. Add colour/transparency/texture after the untextured ribbon reads.
+5. Enable only while movement should be recorded.
+6. Disable to stop new segments; use Clear() only for immediate removal.
+7. Do not reassign attachments mid-recording unless the trail break is intentional; changing attachments removes existing segments.
 
-## Required build workflow
+## Technical rules
+- Beam and both endpoints must be in Workspace descendants to render.
+- Beam curvature is a cubic Bézier form defined by endpoint positions, attachment orientation and CurveSize0/CurveSize1.
+- Trail records two attachment positions every frame while enabled.
+- Trail MaxLength limits recorded ribbon length; zero means no maximum length.
+- Trail MinLength suppresses new segments until movement meets the threshold.
+- FaceCamera changes the 2D projection behaviour of both systems; it is not universally better.
 
-1. Define whether the effect is a live connection or a recorded path.
-2. Place two correctly oriented Attachments at the real start/end or ribbon edges.
-3. Verify both attachments and the Beam/Trail are descendants of Workspace when required for rendering.
-4. Start with a plain solid colour and low visual complexity.
-5. Set width, curvature, transparency, and camera-facing behaviour.
-6. Add texture and texture motion only after the untextured contour reads.
-7. Animate attachment motion or relevant properties with controlled timing.
-8. Stop new Trail segments and disable Beams when the effect ends.
-9. Clear lingering Trail segments only when immediate removal is intended.
-10. Test front, side, oblique, close, and distant views.
+## Deliverable
+Provide hierarchy, attachment local positions/orientations, primitive selection, curve/width/segment/lifetime settings, texture mapping, motion ownership, cleanup contract and a camera QA matrix.
 
-## Beam-specific rules
-
-- A Beam connects Attachment0 and Attachment1.
-- Its curve is a cubic Bézier shape controlled by attachment positions/orientations and CurveSize0/CurveSize1.
-- Width0/Width1 define end widths; use a clear taper or constant width intentionally.
-- Segments controls curve resolution; use enough to avoid obvious angular bends without overspending.
-- FaceCamera can improve visibility but changes the perceived spatial form.
-- TextureMode, TextureLength, and TextureSpeed change the texture's mapping and flow; they do not move the endpoints.
-- Beam must be in Workspace with both attachment endpoints in Workspace descendants to render.
-
-## Trail-specific rules
-
-- A Trail uses two attachments as its ribbon edges and records their movement over time.
-- Attachment spacing strongly influences ribbon width.
-- Lifetime controls how long each recorded segment remains.
-- Setting Enabled false stops new segments; existing segments fade according to lifetime.
-- Trail:Clear() removes existing segments immediately.
-- Avoid reparenting or resetting attachments while recording unless the discontinuity is intentional.
-
-## Output requirements
-
-Deliver instance hierarchy, attachment names and local offsets, Beam/Trail choice, width/curve/lifetime/texture plan, motion owner, start/stop behaviour, and camera test notes.
-
-Read all four references in this folder for Beam geometry, Trail lifecycle, attachment motion, and energy-ribbon composition.
+Read all four references in this skill before implementing a production Beam/Trail family.

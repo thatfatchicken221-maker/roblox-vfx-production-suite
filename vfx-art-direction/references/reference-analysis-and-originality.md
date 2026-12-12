@@ -1,44 +1,37 @@
 # Reference analysis and originality workflow
 
-## Analyse, do not blindly imitate
+## Analyse references systematically
 
-References are evidence for a design problem. Identify the design principles that make them effective, then create an original solution appropriate to the Roblox experience.
-
-### Deconstruction grid
+For every supplied image/video, record direct observations separately from interpretation.
 
 | Dimension | Questions |
 |---|---|
-| Silhouette | What is the largest recognisable shape? What makes it distinct? |
-| Proportion | What is broad, narrow, long, compact, or asymmetric? |
-| Value | Where is the brightest focal point? How does it separate from the background? |
-| Colour | Which colours define identity, and which are only accents? |
-| Material | Does it read as energy, mist, liquid, crystal, dust, or a hard surface? |
-| Motion | Does it expand, contract, orbit, travel, ripple, flicker, or settle? |
-| Timing | What is the anticipation, peak, hold, and decay? |
-| Camera | Does it read from side, front, oblique, first-person, and third-person views? |
-| Complexity | Which details are essential, and which are decorative noise? |
+| Silhouette | What is the outer contour? Which feature makes it recognisable? |
+| Proportion | What is broad, thin, long, compact or asymmetric? |
+| Value | Where is the focal brightest/darkest area? |
+| Colour | Which hue is structural and which is only an accent? |
+| Material | Does it read as energy, smoke, glass, liquid, crystal, dust or hard light? |
+| Motion | Does it expand, travel, orbit, ripple, flicker, trail or settle? |
+| Timing | Is there anticipation, peak, hold, loop or decay? |
+| Camera | Which features survive a side view, oblique view and distance? |
+| Layering | What is primary, secondary and decorative? |
+| Technical implication | Which Roblox primitives could plausibly create the observed appearance? |
+
+Use labels:
+- **Observed:** directly visible in the reference.
+- **Inferred:** likely explanation, not confirmed by the image.
+- **Chosen:** deliberate production decision for this build.
 
 ## Originality transformation
+Do not reproduce another creator's distinctive signature arrangement by changing only its colour. Derive a new effect by changing several meaningful dimensions: core silhouette/proportions; shape vocabulary/layer layout; motion grammar/timing; material/edge treatment; palette/value hierarchy; scale/camera composition.
 
-Preserve high-level design intent, not a protected asset's exact arrangement. Change multiple meaningful dimensions:
-- substitute a different core silhouette;
-- choose a different motion grammar;
-- create a distinct layer hierarchy;
-- adapt palette and material response to the game's art direction;
-- change timing to fit the gameplay;
-- remove signature details that identify a particular character, brand, or copyrighted effect.
+Use supplied assets only when the user owns them or has permission. Do not convert unlicensed artwork into a texture sheet.
 
-Do not use a reference image as a texture or copied asset unless the user owns it or has permission to use it.
+## Build from evidence
+First make a plain silhouette blockout. Compare the result to the reference's abstract design principles, not pixel-for-pixel similarity. Add only details that support the concept.
 
-## Evidence discipline
-
-For every claim, label it:
-- **Observed:** directly visible in the supplied source.
-- **Inferred:** likely explanation, but not directly confirmed.
-- **Chosen:** a production decision being made for this version.
-
-If a reference is low-resolution or cropped, note what cannot be judged. Ask for another view only when the missing information would change the build.
+## Reference insufficiency
+If a reference hides the anchor, timing, back side or scale, state the uncertainty. Do not silently guess a technical structure from a single still image. Ask for another view only when the missing information materially changes the build.
 
 ## Acceptance
-
-A successful adaptation feels suited to the target game, remains distinct from the source, preserves the reference's useful visual principle, and can be implemented using the chosen Roblox systems.
+The result should feel native to the target game's art direction, preserve the useful reference principles, and have a distinct original silhouette and timing identity.

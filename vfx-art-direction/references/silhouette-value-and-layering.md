@@ -1,49 +1,45 @@
-# Silhouette, value hierarchy, and effect layering
+# Silhouette, value hierarchy, depth and camera composition
 
-## Design the large read first
+## Silhouette-first method
+1. Build the primary shape in plain white/grey.
+2. Test it against bright and dark backgrounds.
+3. Test front, side and oblique views.
+4. Reduce the form to a thumbnail or small on-screen size.
+5. Only after the shape reads, add material and motion layers.
 
-Start with the effect's outer contour and central mass. Temporarily remove colour gradients, textures, transparency tricks, and glow. If the shape is not recognisable, refine the silhouette before polishing materials.
+If the effect becomes understandable only after glow or texture is enabled, the base form is not finished.
 
-### Shape vocabulary
+## Shape vocabulary
+- **Radial:** pulse, ring, area cue, source-centred burst.
+- **Directional:** travel, transfer, aim/flow cue.
+- **Enclosing:** shell, shield, containment, active boundary.
+- **Flowing:** stream, mist, ribbon, drifting field.
+- **Fragmented:** sparks, motes, stylised chips, short-lived accents.
+- **Volumetric:** custom mesh/parts when stable 3D mass is required.
 
-- **Radial:** pulses, impact rings, source-centered bursts, area feedback.
-- **Directional:** travel, transfer, movement, aiming cues, energy flow.
-- **Enclosing:** shields, containment fields, protected states, portals.
-- **Flowing:** mist, ribbons, streams, wind, liquid-like motion.
-- **Fragmented:** stylised sparks, chips, geometric motes, short-lived accents.
-- **Layered shell:** staged reveal, barrier, outer/inner state, containment.
-
-These are design options, not fixed meanings. Match the game's established visual language.
+These are design options, not fixed gameplay meanings.
 
 ## Value hierarchy
+A typical hierarchy:
+1. focal shape or confirmed event;
+2. support shape explaining direction or depth;
+3. low-contrast material texture;
+4. very brief accent.
 
-Give the eye a clear order:
-1. focal shape or event;
-2. supporting form that explains direction or depth;
-3. low-contrast texture or atmosphere;
-4. brief accent at the peak.
+Do not make all layers equally bright, opaque or large. Preserve open space between the main form and secondary accents.
 
-Do not make every layer equally bright, opaque, or large. Avoid placing all elements on the same depth plane.
+## Depth and occlusion
+- Avoid transparent layers stacked at nearly the same depth unless their overlap is intentional.
+- Check effect visibility over the target character and level geometry.
+- Use ZOffset only for a deliberate particle render-order correction; do not use it as a general geometry-placement fix.
+- Ensure world-space effects do not clip through surfaces unexpectedly.
+- Review camera-facing projections from different angles.
 
-## Negative space
+## Lighting discipline
+ParticleEmitter LightEmission affects blending; it is not a world light source. LightInfluence controls environmental lighting influence. Use a real PointLight/SpotLight only when nearby geometry must actually illuminate, and control range, brightness, shadows and lifetime.
 
-Preserve an open region around the focal subject when possible. Reduce overlap, opacity, size, or layer count before adding more brightness. A shape that reads as a single luminous mass usually needs fewer elements and stronger spacing.
+## Camera and scale tests
+Inspect actual first/third-person field of view, close range and maximum useful distance, standard camera movement and character animation, crowded backgrounds, and multiple copies of the effect at once.
 
-## Contrast tests
-
-Review against:
-- bright sky or light surfaces;
-- dark indoor scenes;
-- busy terrain and foliage;
-- avatars and accessories with similar colours;
-- multiple simultaneous effects.
-
-Use shape, outline, motion, and value to maintain readability when colours blend into the background.
-
-## Glow discipline
-
-ParticleEmitter LightEmission changes texture blending; it does not illuminate nearby world geometry. LightInfluence controls how much environment lighting affects particles. Use an actual Light instance only when local world illumination is required, and keep its lifetime, range, and number controlled.
-
-## Acceptance
-
-The primary form is identifiable at the target camera distance, the supporting layers remain subordinate, and removing any layer either reduces meaningful information or improves readability.
+## Pass/fail
+Pass when the main contour stays recognisable, no decorative layer steals focus, and the effect remains readable without bloom. If it fails, simplify overlap and contrast before increasing brightness.

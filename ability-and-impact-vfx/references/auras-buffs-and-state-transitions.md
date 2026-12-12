@@ -1,38 +1,36 @@
-# Auras, buffs, and state transitions
+# Auras, buffs and state transitions
 
-## Persistent-state design
+## Treat an aura as a state visual
+An ongoing effect needs stable identity, not repeated bursts. Define the state that owns it, who can see it, the character/part Attachment, visible start/end transitions, loop behaviour, reduced-effects representation and cleanup when the state or character ends.
 
-An aura or buff communicates an ongoing state. Give it:
-- an unmistakable but restrained silhouette;
-- a stable attachment/anchor strategy;
-- a consistent palette and rhythm;
-- a defined start transition;
-- a low-noise loop;
-- a defined end transition.
+## State identity
+Different buffs should differ by silhouette, rhythm, motion, value hierarchy or shape. Colour may reinforce state but must not carry the only information.
 
-Different states should differ in shape, rhythm, or value as well as colour.
+## Character ownership
+Track the actual character instance and body attachment that owns each effect. On CharacterRemoving, death, respawn or owner change:
+1. disable continuous emitters;
+2. disable Beams;
+3. stop Trail recording and clear if necessary;
+4. cancel tweens;
+5. disconnect owner-specific connections;
+6. destroy or reset the effect root.
 
-## Attachment and ownership
-
-Attach character effects to the intended body part or Attachment on the current character. Track which character owns the effect. On character replacement or removal, stop emitters, disable Beams, stop Trails, cancel tweens, disconnect event listeners, and clean up temporary instances.
-
-## State transitions
-
-When a state begins, create or enable the effect once. Do not rebuild all instances every frame. While active, animate only the properties that need motion. When the state ends, stop new emission and remove persistent components. Let short-lived particles fade only if their lifetime is intended to finish naturally.
+Do not leave an aura attached to an obsolete rig.
 
 ## Performance
+Auras multiply across players. Design low-density loops, share textures, avoid unnecessary lights and test the expected number of simultaneous characters. A low tier must still communicate the state.
 
-Auras multiply across players. Test with the expected number of visible characters. Provide a reduced version that keeps the state readable while lowering particle density, layers, and light usage.
+## State transition matrix
 
-## Avoid
-
-- constant high-rate emission;
-- multiple equally bright rings;
-- effects anchored to a character that no longer exists;
-- colour-only state differences;
-- visual state that remains after the gameplay state expires;
-- heavy loops when a single enabled/disabled state or tween is enough.
+| Transition | Required VFX behaviour |
+|---|---|
+| State added | create/enable once |
+| State refreshed | update duration or reset a timer without duplicating |
+| State stacked | reflect stack only when gameplay design requires it |
+| State cancelled | stop/clear promptly |
+| State expired | play brief exit, then cleanup |
+| Character removed | clean immediately |
+| Character replaced | bind to the new character only |
 
 ## Acceptance
-
-State onset and expiry are visible, the visual follows the correct owner, and multiple simultaneous auras remain distinguishable without dominating the scene.
+Visual state matches game state through add, refresh, stack, cancel, expire and respawn.

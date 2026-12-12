@@ -1,61 +1,53 @@
 # Effect brief and design sheet
 
-Use this before building any effect that has more than one layer or is reused in a game.
+A VFX brief is a build contract, not a mood paragraph. Complete it before constructing a multi-layer effect.
 
-## 1. Brief template
+## Production brief
 
-| Field | Record |
+| Field | Required decision |
 |---|---|
-| Internal effect name | Stable, descriptive name; never rendered as random text |
-| Gameplay purpose | What the player should understand |
-| Trigger | Validated game event or state |
-| Anchor | World position, Attachment, moving part, character, surface, or camera |
-| Audience | Local player, nearby players, team, or all players |
-| View | First person, third person, fixed camera, distant environment |
-| Duration | Total time; identify looping portions |
-| Style | Soft, sharp, magical, mechanical, organic, atmospheric, etc. |
+| Name / version | Stable internal identifier |
+| Gameplay meaning | What should a player understand? |
+| Event class | Anticipation, confirmed feedback, ambient state, UI feedback |
+| Trigger | Exact game event/state transition |
+| Anchor | World CFrame, Attachment, moving rig, surface, or screen |
+| Audience | Local player, affected player, team, nearby players, everyone |
+| View | First person, third person, fixed view, distant environment |
+| Timing | Start delay, active duration, loop, fade, cancellation |
+| Frequency | Expected activations and simultaneous instances |
+| Style | Shape language, material feel, edge quality |
 | Palette | Main value, support value, accent value |
-| Constraints | Mobile, crowded scene, accessibility, asset availability |
-| Fallback | Minimum readable version |
+| Constraints | Mobile, low graphics, UI/character visibility, asset limits |
+| Fallback | Smallest version that still communicates the mechanic |
+| Acceptance | Observable pass/fail conditions |
 
-## 2. One-sentence concept
+## One-sentence concept
+> A [primary silhouette/material metaphor] communicates [gameplay meaning] at [anchor], using [motion/timing] and [palette/value hierarchy], with [one focal moment] as the emphasis.
 
-Use this pattern:
+The concept should be specific enough that two builders would create roughly the same visual hierarchy.
 
-> A [main form/material metaphor] communicates [gameplay purpose], using [motion] and [palette], with [one focal moment] as the visual emphasis.
+## Layer contract
 
-If the sentence needs several unrelated ideas joined together, simplify the concept.
-
-## 3. Reference evidence sheet
-
-For each supplied reference, record:
-- outer silhouette and major shape proportions;
-- number of visible layers and what each appears to do;
-- brightest and darkest regions;
-- edge quality: soft, sharp, broken, tapered, or noisy;
-- motion direction, speed changes, orbit, pulse, and easing;
-- timing: anticipation, peak, hold, fade, loop;
-- camera distance and whether the effect is view-dependent;
-- textures/material cues that matter;
-- details that are not essential and can be omitted.
-
-Mark each note as **observed**, **inferred**, or **design choice**. Do not present a guess as something visible in the reference.
-
-## 4. Layer plan
-
-| Layer | Job | Primitive | Start/end | Must remain visible? |
+| Layer | Job | Roblox primitive | Start | Stop |
 |---|---|---|---|---|
-| Primary | Owns the first read | Part, Beam, or emitter | Main event | Yes |
-| Support | Direction, depth, or material | Trail, Beam, or particles | Action/decay | Usually |
-| Accent | Short focal cue | Burst, small light, or tween | Peak | No |
+| Primary | First-read silhouette | Part/Mesh, Beam, Trail, emitter | Main event | Main fade |
+| Support | Direction, depth or material | Beam, Trail, particles | Action | Before/with primary |
+| Accent | Brief focal cue | Burst, light, tween | Peak | Short |
+| Ambient | Persistent state only | Low-rate emitter/part | State start | State end |
 
-This is a planning scaffold, not a quota. A strong one-layer effect is better than three meaningless layers.
+This is a vocabulary, not a quota. One well-designed layer is often better than four redundant layers.
 
-## 5. Build gates
+## Timing sheet
+Record phase start/end as relative times or fractions of total duration. Mark whether time is driven by a server event, client presentation, tween completion or particle lifetime. Define what happens when the event is cancelled halfway through.
 
-- Gate A — concept: effect meaning and anchor are unambiguous.
-- Gate B — silhouette: readable using plain colour and simple shapes.
-- Gate C — timing: important event is aligned with the game event.
-- Gate D — polish: textures, gradients, and lighting improve rather than hide the form.
-- Gate E — integration: effects stop, cancel, and clean up correctly.
-- Gate F — release: performance fallback and QA record exist.
+## Acceptance contract
+- Primary silhouette identifiable at the target camera.
+- Effect appears at the correct anchor.
+- Peak coincides with the correct event.
+- No essential state is communicated by colour alone.
+- No layer obscures critical scene information.
+- End/cancel/respawn leaves no orphaned effect.
+- Reduced tier preserves the key message.
+- Performance is measured in a representative scene.
+
+Attach screenshots or a short Studio capture when actual testing is complete.

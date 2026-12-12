@@ -1,48 +1,32 @@
-# Timing, motion, and camera readability
+# Timing, motion grammar and camera readability
 
-## Timing grammar
+## Timing phases
+A complex ability may contain:
+- **Anticipation:** short gather or intent cue.
+- **Release:** clear transition from source to action.
+- **Travel:** directional motion if the mechanic has travel time.
+- **Peak/contact:** strongest and clearest visual moment.
+- **Recovery/decay:** return to normal scene readability.
 
-A common ability sequence may use:
-- **Anticipation:** a brief gather, pulse, or directional cue.
-- **Action:** the main release, movement, or state change.
-- **Peak:** clearest silhouette and strongest contrast.
-- **Decay:** controlled fade, drift, or breakup.
-
-Not every effect needs all phases. A quick confirmation can be one burst and a short fade. A sustained state needs a clear start, stable loop, and clean stop.
+Not all effects need all phases. A quick state confirmation may need a single pulse and short fade.
 
 ## Motion grammar
+Give each layer one dominant behaviour: expand, contract, travel, orbit, pulse, drift, flicker, reveal or dissolve. Avoid random motion on every axis.
 
-Give each layer one principal motion:
-- expand or contract;
-- translate along a readable path;
-- orbit around a stable centre;
-- flicker or pulse with controlled rhythm;
-- drift or settle;
-- follow a moving anchor;
-- reveal or dissolve.
+Use consistent easing and rhythm across an ability family. A charge that accelerates should have a visible reason; do not combine random speed, rotation and scale noise just to make it feel active.
 
-Avoid random motion on every axis. The main direction should remain understandable at normal playback speed.
+## Camera behaviour
+Beams and Trails are 2D projections in 3D space. FaceCamera may improve readability from moving camera angles but changes spatial appearance. Compare both settings. Check near-camera clipping and effect overlap with the player's own character.
 
-## Camera and world tests
-
-Review:
-- intended first-person and third-person views;
-- side and oblique angles for 3D ribbons;
-- close and distant views;
-- camera movement during the effect;
-- effect against bright and dark backgrounds;
-- overlapping player effects and crowded combat-free gameplay scenes.
-
-Beam and Trail are 2D projections in 3D space; FaceCamera can improve view readability but changes the spatial appearance. Test both settings rather than assuming one is always correct.
-
-## Timing and feedback
-
-The visual peak should coincide with the event the player needs to understand. Avoid an effect that signals success before the server validates the action. For multiplayer feedback, use authoritative event timing and tolerate realistic network delay.
+## Gameplay synchronisation
+The visual peak for confirmed success must be triggered by the validated game event. A local anticipation cue may begin immediately, but it must be cancellable if the server rejects or interrupts the action.
 
 ## Accessibility and restraint
+- Keep bright flashes brief.
+- Avoid repeated full-screen brightness.
+- Do not communicate critical state by hue alone.
+- Preserve target visibility, aim, UI and critical scene geometry.
+- Offer reduced-effects settings for frequent or persistent effects when suitable.
 
-Keep flashes brief and avoid repeated full-screen brightness. Provide a lower-intensity or reduced-effects option when the game has frequent high-contrast effects. Preserve important state information using shape and animation as well as colour.
-
-## Polish test
-
-First review at normal speed. Slow-motion inspection is useful for diagnosing clipping and timing, but an effect is not polished if it only looks good in slow motion.
+## Review sequence
+Review normal speed first. Use slow motion only to diagnose timing, collision, attachment jumps or particle issues. Record what was actually tested: camera, lighting, scene density, player count and quality tier.
