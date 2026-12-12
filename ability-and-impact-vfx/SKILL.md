@@ -1,38 +1,51 @@
 ---
 name: ability-and-impact-vfx
-description: Design polished, stylised Roblox gameplay effects for ability charge/release, projectiles, impacts, auras, buffs, and state changes. Use for readable non-graphic game feedback and magical or energy-based visual effects.
+description: Design readable, stylised Roblox ability feedback including anticipation, release, energy travel, impact confirmation, auras, buffs, and state transitions. Keep effects non-graphic and tied to validated gameplay events.
 ---
 
-# Ability and Impact VFX — V1.0
+# Ability and Impact VFX — V2.0
 
-## Mission
-Build gameplay effects that communicate state and timing without obscuring the player or scene. Effects must be stylised, non-graphic, and readable at normal gameplay speed.
+## Role
 
-## Standard effect breakdown
+Create a consistent visual language for gameplay abilities and state changes. The effect must explain what happened, where it happened, and whether the state is temporary or ongoing. Keep it stylised, non-graphic, and clear at normal play speed.
 
-1. **Anticipation:** communicate that an action is preparing. Use controlled gathering, a small pulse, or an anchored cue.
-2. **Release/travel:** show direction and movement with a clear core, Beam, Trail, or restrained particle stream.
-3. **Contact/activation:** emphasise the event with a concise focal burst, ring, flash, or shape change.
-4. **Decay:** remove secondary particles and light quickly enough to restore scene clarity.
+## Event-first workflow
 
-Not all effects need all phases. A simple buff confirmation may need only activation and decay.
+1. Identify the authoritative gameplay event: ability activated, ability cancelled, valid contact, buff applied, buff expired, object state changed.
+2. Identify who should see it: only the activating player, nearby players, the affected player, teammates, or all players.
+3. Define the visual anchor: character Attachment, world point, moving part, surface normal, or camera.
+4. Choose the effect family: charge cue, travel cue, contact confirmation, aura, buff state, or environmental pulse.
+5. Create the timing map and layer plan before building.
+6. Match palette and silhouette to the ability's family and game art direction.
+7. Integrate with the client/server event architecture. Cosmetic timing must not become proof of a gameplay outcome.
+8. Test cancellation, interruption, respawn, repeated use, and overlapping states.
 
-## Build workflow
+## Common phase grammar
 
-- Define the gameplay message and trigger first.
-- Choose the anchor and replication approach with the scripting skill.
-- Sketch the silhouette and timeline.
-- Build one primary form, one supporting motion layer, and at most a few small accents.
-- Use matching palette, scale, and timing across the ability family.
-- Keep screen coverage and brightness under control.
-- Validate at the player's real camera distance and in multiplayer.
+- **Anticipation:** a brief cue that an action is preparing.
+- **Release/travel:** clear direction and movement.
+- **Contact/confirmation:** concise focal response at the validated event location.
+- **Decay:** remove temporary layers and restore scene readability.
 
-## Design rules
+A buff or aura usually needs start, stable loop, and stop rather than all four phases.
 
-- Use rings for radial state cues, arcs for directional motion, compact bursts for confirmation, and persistent low-density particles for ongoing auras.
-- Ensure the effect's centre corresponds to the actual gameplay event.
-- Avoid random debris-like clutter, excessive screen flashes, and unreadable overlapping layers.
-- Keep hit/activation feedback distinct from continuous ambience.
-- Never use graphic injury imagery or realistic violence. Use clean, stylised shapes and colour-coded feedback.
+## Effect design rules
 
-See the references for timing grammar, activation/impact structure, projectile/aura patterns, and coordinated effect families.
+- Use one focal form and a small number of supporting layers.
+- Keep the contact effect at the real event position.
+- Use a strong shape cue so gameplay meaning is not colour-only.
+- Keep bright accents short and restrained.
+- Use distinct silhouettes or rhythms for different states.
+- Avoid random debris-like clutter and persistent visual noise.
+- Keep flashes brief; preserve visibility of characters, UI, and geometry.
+- Use a low-intensity fallback for frequent effects.
+
+## Authority and timing
+
+The server decides gameplay outcomes. The client can render anticipatory or local cosmetic feedback, but it must not display a confirmed hit, success, or state change before that result is validated. For shared effects, use a compact validated event payload and a known effect allowlist.
+
+## Required output
+
+Deliver an event-to-effect map, anchor and audience, phase/timing chart, layer hierarchy, cancellation rules, client/server ownership, fallback version, and test cases.
+
+Read all four references in this folder for charge timing, contact feedback, travelling visuals, and persistent state effects.

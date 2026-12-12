@@ -1,40 +1,106 @@
 ---
 name: vfx-scripting-performance
-description: Implement, manage, clean up, optimise, and test Roblox VFX systems with Luau, client/server event flow, effect templates, pooling, and device-aware quality. Use when connecting effects to gameplay or shipping reusable effect systems.
+description: Integrate Roblox VFX with safe Luau architecture, server-authoritative game events, client-side presentation, reusable templates, lifecycle cleanup, pooling, profiling, quality fallbacks, and release QA.
 ---
 
-# VFX Scripting and Performance — V1.0
+# VFX Scripting and Performance — V2.0
 
-## Mission
-Make effects reliable, reusable, and affordable at gameplay scale. Separate gameplay authority from visual presentation, give every effect a lifecycle, and test under realistic load.
+## Role
 
-## Architecture principles
+Make VFX systems reliable at gameplay scale. Separate authoritative game logic from cosmetic rendering, make every effect lifecycle explicit, and measure real performance rather than inventing universal budgets.
 
-- The server validates gameplay and decides whether an event truly occurred.
-- Clients render presentation effects from a small, validated event payload (effect identifier, position/orientation, and any required visual parameters).
-- Do not send every particle position or replicate every visual instance when a client can render the same presentation locally.
-- Store reusable templates in a controlled location such as ReplicatedStorage and clone them only when needed.
-- Keep asset/template names explicit and versioned.
+## Architecture rules
 
-## Lifecycle
+- Server owns game truth: eligibility, outcomes, cooldowns, state, and event timing.
+- Client owns local visual presentation where practical.
+- Only allowlisted effect keys may be spawned from event payloads.
+- Validate payload types, positions, optional parameters, and rate/frequency.
+- Do not let a client-supplied key, position, or claimed result decide game state.
+- Prefer local-only effects when no other player needs to see them.
+- Use RemoteEvent when reliable, ordered delivery matters.
+- Consider UnreliableRemoteEvent only for short-lived cosmetic events where a lost or out-of-order message is acceptable.
+- Never send one network message per particle or per frame.
 
-1. Acquire or clone the effect template.
-2. Place it at the validated anchor and configure only the properties that vary.
-3. Trigger burst emitters with `Emit(count)` or enable continuous emitters.
-4. Start Beam/Trail/tween motion if required.
-5. Stop new emission when the effect ends.
-6. Clear Trail segments when immediate removal is needed.
-7. Destroy the effect after its maximum visible lifetime, or return it to a correctly reset pool.
-8. Handle cancellation, character removal, and repeated triggers.
+## Lifecycle contract
+
+Every effect must define:
+1. acquisition/clone;
+2. placement and configuration;
+3. play/start;
+4. stop new emissions;
+5. wait for or clear remaining visible elements;
+6. cancel tweens and disconnect owned connections;
+7. destroy or reset fully before reuse.
+
+Effects must handle cancellation, character replacement, repeated activation, missing templates, streaming/removed anchors, and unexpected parent destruction.
+
+## Implementation standards
+
+- Use a dedicated client effect folder and a known template folder.
+- Give templates stable names and documented attachment hierarchy.
+- Check required children before using them.
+- Use Debris for simple one-shot cleanup when a fixed upper lifetime is appropriate; remember its documented hard maximum of 1,000 scheduled objects and treat lifetime as an upper bound.
+- Use pooling only for high-frequency reuse with a complete reset contract.
+- Avoid a RunService connection per particle/effect where a tween, emitter sequence, Beam, or Trail can do the work.
+- Avoid changing many ParticleEmitter properties every frame.
+- Do not claim measured performance without a representative test.
+
+## Reusable one-shot template pattern
+
+The following is a reference pattern for a Model template containing disabled burst emitters. Adapt names, counts, and lifetime to the actual template. Store it in a ModuleScript or LocalScript used by the client; do not blindly paste into a server script.
+
+```lua
+local Debris = game:GetService("Debris")
+
+local function getMaxParticleLifetime(root: Instance): number
+    local maxLifetime = 0
+
+    for _, item in ipairs(root:GetDescendants()) do
+        if item:IsA("ParticleEmitter") then
+            maxLifetime = math.max(maxLifetime, item.Lifetime.Max)
+        elseif item:IsA("Trail") then
+            maxLifetime = math.max(maxLifetime, item.Lifetime)
+        end
+    end
+
+    return maxLifetime
+end
+
+local function playBurst(template: Model, worldCFrame: CFrame, parent: Instance)
+    assert(template and template:IsA("Model"), "Expected a Model VFX template")
+
+    local effect = template:Clone()
+    effect:PivotTo(worldCFrame)
+    effect.Parent = parent
+
+    for _, item in ipairs(effect:GetDescendants()) do
+        if item:IsA("ParticleEmitter") then
+            item.Enabled = false
+            local count = item:GetAttribute("BurstCount")
+            if typeof(count) == "number" then
+                item:Emit(math.clamp(math.floor(count), 0, 100))
+            end
+        end
+    end
+
+    local lifetime = getMaxParticleLifetime(effect)
+    Debris:AddItem(effect, math.max(lifetime + 0.25, 0.5))
+end
+
+return playBurst
+```
+
+Template contract: all emitters used by this helper are burst-only and disabled in the source template; any active Beam/Trail must have its own explicit lifecycle. The example clamps authored BurstCount and is not a replacement for profiling.
 
 ## Performance workflow
 
-Profile the real scene. Count active effect instances, emitters, particles, lights, and overlapping effects. Roblox documentation notes that particles, textures, and decals can increase draw calls, and ParticleEmitter property changes can have a significant performance impact. Avoid changing many emitter properties every frame.
+1. Remove layers that add no information.
+2. Reduce overlapping emitters, lights, and unique textures.
+3. Tune Rate and Lifetime together.
+4. Avoid frequent emitter property writes.
+5. Add a low-effects mode that preserves the primary read.
+6. Pool only after profiling proves frequent clone/destroy is material.
+7. Test peak concurrency with expected players and effects.
+8. Record device class, scene, visible player count, and observed result.
 
-Use lower density, shorter lifetimes, fewer overlapping layers, fewer unique textures, and simpler fallback effects before relying on pooling. Pooling is useful only when reset logic is correct and the object is reused often enough to justify it.
-
-## Code quality
-
-Use clear module boundaries, validate inputs, avoid uncontrolled loops, and avoid one RunService connection per particle. Disconnect event connections and cancel tweens when their owner ends. Avoid assuming every effect template has the same children; check required instances before use.
-
-See the references for client/server architecture, cleanup, pooling/quality, and QA.
+Read all four references in this folder before building a reusable or multiplayer VFX system.

@@ -1,21 +1,38 @@
 # Auras, buffs, and state transitions
 
-## Continuous effects
+## Persistent-state design
 
-Auras and status visuals communicate an ongoing state. Keep their particle rate, lifetime, size, and light restrained enough that several characters can be visible together. Use stable attachment points on the character rig.
+An aura or buff communicates an ongoing state. Give it:
+- an unmistakable but restrained silhouette;
+- a stable attachment/anchor strategy;
+- a consistent palette and rhythm;
+- a defined start transition;
+- a low-noise loop;
+- a defined end transition.
 
-## State changes
+Different states should differ in shape, rhythm, or value as well as colour.
 
-Different states should have distinct silhouette, animation rhythm, or value contrast—not colour alone. For example, a shield may use a containment shell while a speed state uses directional traces. These are visual metaphors; fit them to the game's style.
+## Attachment and ownership
 
-## Start and stop
+Attach character effects to the intended body part or Attachment on the current character. Track which character owns the effect. On character replacement or removal, stop emitters, disable Beams, stop Trails, cancel tweens, disconnect event listeners, and clean up temporary instances.
 
-When a state begins, create or enable the effect once. While active, do not rebuild all instances every frame. When the state ends, disable continuous emitters and beams, stop trails, clear temporary segments if needed, and let short-lived particles finish their designed fade.
+## State transitions
 
-## Respawn and character replacement
-
-Track the character instance that owns the effect. Clean up when that character is removed or replaced. Never leave an aura anchored to an old rig.
+When a state begins, create or enable the effect once. Do not rebuild all instances every frame. While active, animate only the properties that need motion. When the state ends, stop new emission and remove persistent components. Let short-lived particles fade only if their lifetime is intended to finish naturally.
 
 ## Performance
 
-Auras multiply across players. Test with the expected number of visible characters, not just one character in an empty Baseplate. Provide a low-cost version that preserves the state cue.
+Auras multiply across players. Test with the expected number of visible characters. Provide a reduced version that keeps the state readable while lowering particle density, layers, and light usage.
+
+## Avoid
+
+- constant high-rate emission;
+- multiple equally bright rings;
+- effects anchored to a character that no longer exists;
+- colour-only state differences;
+- visual state that remains after the gameplay state expires;
+- heavy loops when a single enabled/disabled state or tween is enough.
+
+## Acceptance
+
+State onset and expiry are visible, the visual follows the correct owner, and multiple simultaneous auras remain distinguishable without dominating the scene.
